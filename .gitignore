@@ -1,0 +1,33 @@
+# React Native dependencies
+node_modules/
+
+# React Native development files
+android/build/
+android/app/build/
+ios/Pods/
+ios/Podfile.lock
+ios/build/
+ios/*.xcworkspace
+ios/*.xcworkspace/*
+*.log
+
+# Miscellaneous
+*.DS_Store
+*.log
+*.jks
+*.keystore
+*.orig
+*.hprof
+*.iml
+*.gradle
+.gradle/
+/gradle/
+/local.properties
+/.expo/
+/.expo-shared/
+**/.env
+
+# Dependency lock files
+yarn.lock
+package-lock.json
+npm-shrinkwrap.json
