@@ -9,10 +9,17 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "axios": "^1.5.0",
+    "base-64": "^1.0.0",
+    "base64-arraybuffer": "^1.0.2",
+    "base64-js": "^1.5.1",
     "expo": "~49.0.5",
+    "expo-image-picker": "^14.3.2",
     "expo-status-bar": "~1.6.0",
     "react": "18.2.0",
-    "react-native": "0.72.3"
+    "react-native": "0.72.4",
+    "react-native-fetch-blob": "^0.10.8",
+    "react-native-fs": "^2.20.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0"

@@ -26,6 +26,45 @@ ios/*.xcworkspace/*
 /.expo/
 /.expo-shared/
 **/.env
+# General
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb
+
+# Model checkpoints (if applicable)
+models/
+
+# Compiled Python files
+*.pyc
+*.pyo
+
+# Logs
+logs/
+
+# Temporary files
+.temp/
+
+# IDE-specific files
+.idea/
+*.iml
+
+# macOS-specific files
+.DS_Store
+
+# Editor specific files
+*.swp
+
+# Data files (modify this section based on your specific dataset)
+GAN
 
 # Dependency lock files
 yarn.lock
