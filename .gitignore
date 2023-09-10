@@ -43,9 +43,6 @@ venv/
 # Model checkpoints (if applicable)
 models/
 
-# Compiled Python files
-*.pyc
-*.pyo
 
 # Logs
 logs/
