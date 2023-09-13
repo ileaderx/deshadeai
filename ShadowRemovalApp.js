@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Image, Button, Alert, StyleSheet, TouchableOpacity} from 'react-native';
+import { View, Text, Image, Button, Alert, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
 import { encode, decode } from 'base64-arraybuffer';
@@ -40,11 +40,22 @@ const styles = StyleSheet.create({
     borderColor: '#FB9062',
     padding: 5,
   },
+  loadingContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
 });
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [processedImage, setProcessedImage] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -62,8 +73,10 @@ function App() {
 
   const processImage = async () => {
     try {
+      setIsLoading(true);
       if (!selectedImage) {
         Alert.alert('Error', 'Please select an image first.');
+        setIsLoading(false);
         return;
       }
   
@@ -95,7 +108,9 @@ function App() {
 
       // Set the processed image received from the server
       setProcessedImage({ uri: `data:image/jpeg;base64,${base64Image}` });
+      setIsLoading(false);
     } catch (error) {
+      setIsLoading(false);
       console.error('Error processing image:', error);
       Alert.alert('Error', 'An error occurred while processing the image.');
     }
@@ -113,6 +128,11 @@ function App() {
       <TouchableOpacity onPress={processImage} style={styles.button2}>
         <Text style={styles.buttonText}>Remove Background</Text>
       </TouchableOpacity>
+      {isLoading && (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#FB9062" />
+        </View>
+      )}
       {processedImage && (
         <Image source={{ uri: `${processedImage.uri}` }} style={styles.image} />
       )}
