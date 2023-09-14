@@ -17,9 +17,22 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 5,
     margin: 10,
-    
+
   },
   button2: {
+    backgroundColor: '#FB9062',
+    padding: 12,
+    borderRadius: 5,
+    margin: 10,
+
+  },
+  button3: {
+    backgroundColor: '#EE5D6C',
+    padding: 12,
+    borderRadius: 5,
+    margin: 10,
+  },
+  button4: {
     backgroundColor: '#EE5D6C',
     padding: 12,
     borderRadius: 5,
@@ -29,6 +42,9 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  buttonContainer: {
+    flexDirection: 'row', // Display buttons in a row
   },
   image: {
     width: 200,
@@ -42,14 +58,22 @@ const styles = StyleSheet.create({
   },
   loadingContainer: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+    width: "100%",
+    height: "100%",
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
+  heading: {
+    color: 'white',
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 20,
+    textAlign: 'center',
+    textShadowColor: '#EE5D6C', // Color of the text stroke
+    textShadowOffset: { width: 1, height: 1 }, // Offset of the stroke
+    textShadowRadius: 2,
+  }
 });
 
 function App() {
@@ -71,6 +95,11 @@ function App() {
     }
   };
 
+  const deleteImage = () => {
+    setSelectedImage(null);
+    setProcessedImage(null);
+  };
+
   const processImage = async () => {
     try {
       setIsLoading(true);
@@ -79,14 +108,14 @@ function App() {
         setIsLoading(false);
         return;
       }
-  
+
       const formData = new FormData();
       formData.append('image', {
         uri: selectedImage,
         type: 'image/jpeg', // Adjust the image type as needed
         name: 'image.jpg',
       });
-  
+
       // Send the image to the Flask server for processing
       const response = await axios.post(
         'http://192.168.1.124:5000/remove_bg',
@@ -114,27 +143,38 @@ function App() {
       console.error('Error processing image:', error);
       Alert.alert('Error', 'An error occurred while processing the image.');
     }
-    
+
   };
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={pickImage} style={styles.button1}>
-        <Text style={styles.buttonText}>Pick an image</Text>
-      </TouchableOpacity>
+      <Text style={styles.heading}>Pick an Image that contains a Shadow, or a background to remove it</Text>
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity onPress={pickImage} style={styles.button1}>
+          <Text style={styles.buttonText}>Pick an image</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={deleteImage} style={styles.button2}>
+          <Text style={styles.buttonText}>Delete Image</Text>
+        </TouchableOpacity>
+      </View>
       {selectedImage && (
         <Image source={{ uri: selectedImage }} style={styles.image} />
       )}
-      <TouchableOpacity onPress={processImage} style={styles.button2}>
-        <Text style={styles.buttonText}>Remove Background</Text>
-      </TouchableOpacity>
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity onPress={processImage} style={styles.button3}>
+          <Text style={styles.buttonText}>Remove BG</Text>
+        </TouchableOpacity>
+        <TouchableOpacity /* onPress={processImage} */ style={styles.button4}>
+          <Text style={styles.buttonText}>Deshade</Text>
+        </TouchableOpacity>
+      </View>
+      {processedImage && (
+        <Image source={{ uri: `${processedImage.uri}` }} style={styles.image} />
+      )}
       {isLoading && (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#FB9062" />
         </View>
-      )}
-      {processedImage && (
-        <Image source={{ uri: `${processedImage.uri}` }} style={styles.image} />
       )}
     </View>
   );
