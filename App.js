@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
 import ShadowRemovalApp from './components/ShadowRemovalApp';
 import LoadingScreen from './components/LoadingScreen';
+import styles from './components/styles'
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -30,11 +31,11 @@ export default function App() {
   }, []);
 
   return (
-    <View style={styles.container}>
+    <View style={styles.appContainer}>
       {isLoading ? (
         <LoadingScreen progress={loadingProgress / 100} />
       ) : (
-    <View style={styles.container}>
+    <View style={styles.appContainer}>
       <StatusBar style="auto" />
       <ShadowRemovalApp/>
     </View>
@@ -43,11 +44,3 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#ADD8ED',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
