@@ -1,80 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, Image, Button, Alert, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, Image, Alert, TouchableOpacity, ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
-import { encode, decode } from 'base64-arraybuffer';
+import { encode } from 'base64-arraybuffer';
+import styles from './styles'
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    width: "100%",
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: "#ADD8ED"
-  },
-  button1: {
-    backgroundColor: '#FB9062',
-    padding: 12,
-    borderRadius: 5,
-    margin: 10,
-
-  },
-  button2: {
-    backgroundColor: '#FB9062',
-    padding: 12,
-    borderRadius: 5,
-    margin: 10,
-
-  },
-  button3: {
-    backgroundColor: '#EE5D6C',
-    padding: 12,
-    borderRadius: 5,
-    margin: 10,
-  },
-  button4: {
-    backgroundColor: '#EE5D6C',
-    padding: 12,
-    borderRadius: 5,
-    margin: 10,
-  },
-  buttonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  buttonContainer: {
-    flexDirection: 'row', // Display buttons in a row
-  },
-  image: {
-    width: 200,
-    height: 200,
-    resizeMode: 'cover',
-    margin: 25,
-    borderWidth: 3,
-    borderRadius: 10,
-    borderColor: '#FB9062',
-    padding: 5,
-  },
-  loadingContainer: {
-    position: 'absolute',
-    width: "100%",
-    height: "100%",
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-  },
-  heading: {
-    color: 'white',
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 20,
-    textAlign: 'center',
-    textShadowColor: '#EE5D6C', // Color of the text stroke
-    textShadowOffset: { width: 1, height: 1 }, // Offset of the stroke
-    textShadowRadius: 2,
-  }
-});
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -147,8 +77,8 @@ function App() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.heading}>Pick an Image that contains a Shadow, or a background to remove it</Text>
+    <View style={styles.shadowAppContainer}>
+      <Text style={styles.shadowAppHeading}>Pick an Image that contains a Shadow, or a background to remove it</Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity onPress={pickImage} style={styles.button1}>
           <Text style={styles.buttonText}>Pick an image</Text>
