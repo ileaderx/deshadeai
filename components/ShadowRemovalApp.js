@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { React, useState } from 'react';
 import { View, Text, Image, Alert, TouchableOpacity, ActivityIndicator } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
@@ -48,7 +48,7 @@ function App() {
 
       // Send the image to the Flask server for processing
       const response = await axios.post(
-        'http://192.168.1.124:5000/remove_bg',
+        'http://192.168.31.86:5000/remove_bg',
         formData,
         {
           headers: {
