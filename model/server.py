@@ -4,6 +4,12 @@ from flask import Flask, request, jsonify, send_file
 import os
 import requests
 import tempfile
+from tensorflow.keras.models import load_model
+from tensorflow.keras.preprocessing import image as keras_image
+from tensorflow.keras.applications.vgg16 import preprocess_input
+import tensorflow as tf
+import io
+from PIL import Image
 
 app = Flask(__name__)
 
@@ -114,45 +120,37 @@ def generate_temp_file_path(filename):
 
 REMOVE_BG_API_KEY = 'SRzTixPNp5KCMTxe834KRR6B'
 
-# Define the route for uploading and processing images
+pix2pix_model = load_model('D:/remove-shadow/deshadeai/model/model_014850.h5')
+
 @app.route('/remove_bg', methods=['POST'])
 def remove_bg():
+    # Get the uploaded image
+    image = request.files['image']
 
-        # Get the uploaded image
-        image = request.files['image']
-        print(image.filename)
+    # Load and preprocess the image for Pix2Pix model
+    img = keras_image.load_img(io.BytesIO(image.read()), target_size=(256, 256))
+    img_array = keras_image.img_to_array(img)
+    img_array = (img_array - 127.5) / 127.5  # Scale to [-1, 1]
 
-            # Prepare headers for the remove.bg API request
-        headers = {
-            'X-API-Key': REMOVE_BG_API_KEY,
-        }
+    # Use your pre-trained Pix2Pix-style model to predict the background removal
+    processed_image = pix2pix_model.predict(np.expand_dims(img_array, axis=0))
 
-        # Prepare the image file to be sent
-        files = {'image_file': ('image', image.read(), 'image/jpeg')}
+    processed_image = (processed_image[0] + 1) * 127.5
 
-        # Send the request to remove.bg
-        response = requests.post('https://api.remove.bg/v1.0/removebg', headers=headers, files=files)
+    # Convert the result to a PIL Image
+    result_image = Image.fromarray(processed_image.astype(np.uint8))
 
-            
-        if response.status_code == 200:
-            # Generate a unique temporary file path
-            output_path = generate_temp_file_path('output.jpg')
+    # Save the resulting image to the temporary file path
+    output_path = generate_temp_file_path('output.png')
+    result_image.save(output_path)
 
-            # Save the resulting image to the temporary file path
-            with open(output_path, 'wb') as output_image:
-                output_image.write(response.content)
-
-            # Return the processed image as a file attachment
-            return send_file(
-                output_path,
-                mimetype='image/jpeg',
-                as_attachment=True,
-                download_name='output.jpg'
-            )
-
-        else:
-            return jsonify({'error': 'Failed to remove background. Check your API key or image.'}), 400
-        
+    # Return the processed image as a file attachment
+    return send_file(
+        output_path,
+        mimetype='image/png',
+        as_attachment=True,
+        download_name='output.png'
+    )
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
