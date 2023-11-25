@@ -1,25 +1,45 @@
-import { React, useState } from 'react';
-import { View, Text, Image, Alert, TouchableOpacity, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import {
+  View,
+  Text,
+  Image,
+  Alert,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
-import styles from './styles'
-
+import * as Permissions from 'expo-permissions';
+import * as MediaLibrary from 'expo-media-library';
+import * as FileSystem from 'expo-file-system';
+import styles from './styles';
 
 function App() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [processedImage, setProcessedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [mediaLibraryPermission, setMediaLibraryPermission] = useState(null);
+
+  useEffect(() => {
+    // Check and request permissions on component mount
+    const requestMediaLibraryPermission = async () => {
+      const { status } = await Permissions.askAsync(Permissions.MEDIA_LIBRARY);
+      setMediaLibraryPermission(status === 'granted');
+    };
+
+    requestMediaLibraryPermission();
+  }, []);
 
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.All,
       allowsEditing: true,
       aspect: [4, 3],
-      quality: 1
+      quality: 1,
     });
 
-    if (!result.canceled) {
+    if (!result.cancelled) {
       setSelectedImage(result.uri);
       setProcessedImage(null); // Clear processed image when a new image is selected
     }
@@ -61,9 +81,6 @@ function App() {
 
       // Decode the binary data to a base64-encoded string
       const base64Image = encode(response.data);
-      /* const base64Image = btoa(
-        new Uint8Array(response.data).reduce((data, byte) => data + String.fromCharCode(byte), '')
-      ); */
 
       // Set the processed image received from the server
       setProcessedImage({ uri: `data:image/jpeg;base64,${base64Image}` });
@@ -73,12 +90,53 @@ function App() {
       console.error('Error processing image:', error);
       Alert.alert('Error', 'An error occurred while processing the image.');
     }
-
   };
+
+  const saveToMediaLibrary = async () => {
+    try {
+      if (!processedImage) {
+        Alert.alert('Error', 'No processed image to save.');
+        return;
+      }
+  
+      const base64Image = processedImage.uri.replace(
+        'data:image/jpeg;base64,',
+        ''
+      );
+  
+      // Create a local file with a random name
+      const localUri = FileSystem.cacheDirectory + 'processedImage.jpg';
+  
+      await FileSystem.writeAsStringAsync(localUri, base64Image, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+  
+      const asset = await MediaLibrary.createAssetAsync(localUri);
+  
+      // Create or get the "YourAlbumName" album
+      const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
+      if (album === null) {
+        await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
+      } else {
+        await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
+      }
+  
+      Alert.alert('Success', 'Image saved to album!');
+    } catch (error) {
+      console.error('Error saving image to media library:', error);
+      Alert.alert(
+        'Error',
+        'An error occurred while saving the image to the album.'
+      );
+    }
+  };
+  
 
   return (
     <View style={styles.shadowAppContainer}>
-      <Text style={styles.shadowAppHeading}>Pick an Image that contains a Shadow, or a background to remove it</Text>
+      <Text style={styles.shadowAppHeading}>
+        Pick an Image that contains a Shadow, or a background to remove it
+      </Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity onPress={pickImage} style={styles.button1}>
           <Text style={styles.buttonText}>Pick an image</Text>
@@ -97,9 +155,16 @@ function App() {
         <TouchableOpacity /* onPress={processImage} */ style={styles.button4}>
           <Text style={styles.buttonText}>Deshade</Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          onPress={saveToMediaLibrary}
+          style={styles.button4}
+          disabled={!processedImage}
+        >
+          <Text style={styles.buttonText}>Save to Album</Text>
+        </TouchableOpacity>
       </View>
       {processedImage && (
-        <Image source={{ uri: `${processedImage.uri}` }} style={styles.image} />
+        <Image source={{ uri: processedImage.uri }} style={styles.image} />
       )}
       {isLoading && (
         <View style={styles.loadingContainer}>
