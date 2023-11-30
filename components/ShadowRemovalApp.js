@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
+import { Icon } from 'react-native-elements'
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
@@ -98,21 +99,21 @@ function App() {
         Alert.alert('Error', 'No processed image to save.');
         return;
       }
-  
+
       const base64Image = processedImage.uri.replace(
         'data:image/jpeg;base64,',
         ''
       );
-  
+
       // Create a local file with a random name
       const localUri = FileSystem.cacheDirectory + 'processedImage.jpg';
-  
+
       await FileSystem.writeAsStringAsync(localUri, base64Image, {
         encoding: FileSystem.EncodingType.Base64,
       });
-  
+
       const asset = await MediaLibrary.createAssetAsync(localUri);
-  
+
       // Create or get the "YourAlbumName" album
       const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
       if (album === null) {
@@ -120,7 +121,7 @@ function App() {
       } else {
         await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
       }
-  
+
       Alert.alert('Success', 'Image saved to album!');
     } catch (error) {
       console.error('Error saving image to media library:', error);
@@ -130,7 +131,7 @@ function App() {
       );
     }
   };
-  
+
 
   return (
     <View style={styles.shadowAppContainer}>
@@ -155,17 +156,17 @@ function App() {
         <TouchableOpacity /* onPress={processImage} */ style={styles.button4}>
           <Text style={styles.buttonText}>Deshade</Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          onPress={saveToMediaLibrary}
-          style={styles.button4}
-          disabled={!processedImage}
-        >
-          <Text style={styles.buttonText}>Save to Album</Text>
-        </TouchableOpacity>
       </View>
       {processedImage && (
         <Image source={{ uri: processedImage.uri }} style={styles.image} />
       )}
+      <TouchableOpacity
+        onPress={saveToMediaLibrary}
+        style={styles.button5}
+        disabled={!processedImage}
+      >
+        <Text style={styles.buttonText}>Save to Album</Text>
+      </TouchableOpacity>
       {isLoading && (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#FB9062" />
