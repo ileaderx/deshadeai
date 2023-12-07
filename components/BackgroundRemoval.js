@@ -7,16 +7,17 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
-import { Icon } from 'react-native-elements'
 import * as ImagePicker from 'expo-image-picker';
+import Slider from '@react-native-community/slider';
 import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
 import * as Permissions from 'expo-permissions';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
 import styles from './styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-function App() {
+function BackgroundRemoval() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [processedImage, setProcessedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -25,9 +26,12 @@ function App() {
   useEffect(() => {
     // Check and request permissions on component mount
     const requestMediaLibraryPermission = async () => {
-      const { status } = await Permissions.askAsync(Permissions.MEDIA_LIBRARY);
-      setMediaLibraryPermission(status === 'granted');
-    };
+        const { status } = await MediaLibrary.requestPermissionsAsync();
+        if (status !== 'granted') {
+          console.error('permission is denied')
+          return
+        }
+      };
 
     requestMediaLibraryPermission();
   }, []);
@@ -40,8 +44,8 @@ function App() {
       quality: 1,
     });
 
-    if (!result.cancelled) {
-      setSelectedImage(result.uri);
+    if (!result.canceled) {
+      setSelectedImage(result.assets[0].uri);
       setProcessedImage(null); // Clear processed image when a new image is selected
     }
   };
@@ -132,9 +136,8 @@ function App() {
     }
   };
 
-
   return (
-    <View style={styles.shadowAppContainer}>
+    <SafeAreaView style={styles.shadowAppContainer}>
       <Text style={styles.shadowAppHeading}>
         Pick an Image that contains a Shadow, or a background to remove it
       </Text>
@@ -147,19 +150,17 @@ function App() {
         </TouchableOpacity>
       </View>
       {selectedImage && (
-        <Image source={{ uri: selectedImage }} style={styles.image} />
+          <Image source={{ uri: selectedImage }} style={styles.image} />
       )}
       <View style={styles.buttonContainer}>
         <TouchableOpacity onPress={processImage} style={styles.button3}>
           <Text style={styles.buttonText}>Remove BG</Text>
         </TouchableOpacity>
-        <TouchableOpacity /* onPress={processImage} */ style={styles.button4}>
-          <Text style={styles.buttonText}>Deshade</Text>
-        </TouchableOpacity>
       </View>
-      {processedImage && (
+      {processedImage ? (
         <Image source={{ uri: processedImage.uri }} style={styles.image} />
-      )}
+      ): 
+        <Text> </Text>}
       <TouchableOpacity
         onPress={saveToMediaLibrary}
         style={styles.button5}
@@ -172,8 +173,8 @@ function App() {
           <ActivityIndicator size="large" color="#FB9062" />
         </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
-export default App;
+export default BackgroundRemoval;

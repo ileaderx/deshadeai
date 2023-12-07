@@ -9,6 +9,8 @@ from tensorflow.keras.preprocessing import image as keras_image
 from tensorflow.keras.applications.vgg16 import preprocess_input
 import tensorflow as tf
 import io
+import base64
+from io import BytesIO
 from PIL import Image
 
 app = Flask(__name__)
@@ -114,13 +116,17 @@ def process_image():
         # Send the processed image back to the app
         return  response_image
 """
+
+
 def generate_temp_file_path(filename):
     temp_dir = tempfile.gettempdir()  # Get the system's temporary directory
     return os.path.join(temp_dir, filename)
 
+
 REMOVE_BG_API_KEY = 'SRzTixPNp5KCMTxe834KRR6B'
 
 pix2pix_model = load_model('D:/remove-shadow/deshadeai/model/model_014850.h5')
+
 
 @app.route('/remove_bg', methods=['POST'])
 def remove_bg():
@@ -128,7 +134,8 @@ def remove_bg():
     image = request.files['image']
 
     # Load and preprocess the image for Pix2Pix model
-    img = keras_image.load_img(io.BytesIO(image.read()), target_size=(256, 256))
+    img = keras_image.load_img(io.BytesIO(
+        image.read()), target_size=(256, 256))
     img_array = keras_image.img_to_array(img)
     img_array = (img_array - 127.5) / 127.5  # Scale to [-1, 1]
 
@@ -150,7 +157,63 @@ def remove_bg():
         mimetype='image/png',
         as_attachment=True,
         download_name='output.png'
-    )
+    ) 
+
+
+@app.route('/adjust_image', methods=['POST'])
+def adjust_image():
+    try:
+        # Receive brightness and contrast values from the React Native app
+        brightness = float(request.form['brightness'])
+        contrast = float(request.form['contrast'])
+
+        # Load the processed image saved by Pix2Pix or any other processing
+        processed_image_path = generate_temp_file_path('output.png')
+
+        # Assuming the image is sent as a file in the request
+        image = request.files['image']
+
+        # Save the received image temporarily
+        image_path = generate_temp_file_path('input_image.png')
+        image.save(image_path)
+
+        # Read the image using OpenCV in BGR color space
+        img = cv2.imread(image_path)
+
+        # Convert image to RGB color space
+        img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+        # Adjust brightness and contrast
+        adjusted_img_rgb = adjust_brightness_contrast(img_rgb, brightness, contrast)
+
+        # Convert the adjusted image back to BGR color space
+        adjusted_img_bgr = cv2.cvtColor(adjusted_img_rgb, cv2.COLOR_RGB2BGR)
+
+        # Save the adjusted image temporarily
+        adjusted_image_path = generate_temp_file_path('adjusted_image.png')
+        cv2.imwrite(adjusted_image_path, adjusted_img_bgr)
+
+        # Provide the link to the adjusted image in the JSON response
+        return send_file(
+            adjusted_image_path,
+            mimetype='image/png',
+            as_attachment=True,
+            download_name='adjusted_image.png'
+        )
+
+    except Exception as e:
+        return jsonify({'error': str(e)})
+
+
+
+def adjust_brightness_contrast(image, brightness, contrast):
+    # Convert the image to a format suitable for OpenCV
+    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+    # Adjust brightness and contrast
+    adjusted_image = cv2.convertScaleAbs(image, alpha=contrast, beta=brightness)
+
+    return adjusted_image
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
