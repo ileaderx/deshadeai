@@ -164,41 +164,42 @@ def remove_bg():
 def adjust_image():
     try:
         # Receive brightness and contrast values from the React Native app
-        brightness = float(request.form['brightness'])
+        brightness = int(request.form['brightness'])
         contrast = float(request.form['contrast'])
-
+        print(brightness)
+        print(contrast)
+        
         # Load the processed image saved by Pix2Pix or any other processing
-        processed_image_path = generate_temp_file_path('output.png')
+        processed_image_path = generate_temp_file_path('output.jpg')
 
         # Assuming the image is sent as a file in the request
         image = request.files['image']
 
         # Save the received image temporarily
-        image_path = generate_temp_file_path('input_image.png')
+        image_path = generate_temp_file_path('input_image.jpg')
         image.save(image_path)
 
         # Read the image using OpenCV in BGR color space
         img = cv2.imread(image_path)
 
-        # Convert image to RGB color space
-        img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-
-        # Adjust brightness and contrast
-        adjusted_img_rgb = adjust_brightness_contrast(img_rgb, brightness, contrast)
-
-        # Convert the adjusted image back to BGR color space
-        adjusted_img_bgr = cv2.cvtColor(adjusted_img_rgb, cv2.COLOR_RGB2BGR)
+        # Revert to the original image if both brightness and contrast are set to 0
+        if brightness == 0 and contrast == 0:
+            adjusted_img_rgb = img
+        else:
+            # Adjust brightness and contrast
+            adjusted_img_rgb = adjust_brightness_contrast(img, brightness, contrast)
 
         # Save the adjusted image temporarily
-        adjusted_image_path = generate_temp_file_path('adjusted_image.png')
-        cv2.imwrite(adjusted_image_path, adjusted_img_bgr)
+        adjusted_image_path = generate_temp_file_path('adjusted_image.jpg')
+        cv2.imwrite(adjusted_image_path, adjusted_img_rgb)
+        #print(adjusted_img_rgb)
 
         # Provide the link to the adjusted image in the JSON response
         return send_file(
             adjusted_image_path,
-            mimetype='image/png',
+            mimetype='image/jpg',
             as_attachment=True,
-            download_name='adjusted_image.png'
+            download_name='adjusted_image.jpg'
         )
 
     except Exception as e:
@@ -207,13 +208,34 @@ def adjust_image():
 
 
 def adjust_brightness_contrast(image, brightness, contrast):
-    # Convert the image to a format suitable for OpenCV
-    image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-
-    # Adjust brightness and contrast
-    adjusted_image = cv2.convertScaleAbs(image, alpha=contrast, beta=brightness)
-
+    # Adjust brightness and contrast directly on the uint8 image array
+    adjusted_image = cv2.convertScaleAbs(image, alpha=float(1.0 + (contrast / 100.0)), beta=(brightness * -1))
+    
     return adjusted_image
+
+    """ 
+        if brightness != 0:
+        if brightness > 0:
+            shadow = brightness
+            highlight = 255
+        else:
+            shadow = 0
+            highlight = 255 + brightness
+        alpha = (highlight - shadow)/255
+        beta = shadow
+        
+        adjusted_image = cv2.addWeighted(image, alpha, image, 0, beta)
+    else:
+        adjusted_image = image.copy()
+    
+    if contrast != 0:
+        f = float(131*(contrast + 127))/(127*(131-contrast))
+        alpha = f
+        beta = 127*(1-f)
+        
+        adjusted_image = cv2.addWeighted(adjusted_image, alpha, adjusted_image, 0, beta)
+
+    """
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

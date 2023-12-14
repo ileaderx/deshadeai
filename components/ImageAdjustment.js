@@ -22,8 +22,8 @@ function ImageAdjustment() {
     const [processedImage, setProcessedImage] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [mediaLibraryPermission, setMediaLibraryPermission] = useState(null);
-    const [brightness, setBrightness] = useState(1.0);
-    const [contrast, setContrast] = useState(1.0);
+    const [brightness, setBrightness] = useState(0);
+    const [contrast, setContrast] = useState(0.0);
 
     useEffect(() => {
         // Check and request permissions on component mount
@@ -57,13 +57,15 @@ function ImageAdjustment() {
         setProcessedImage(null);
     };
 
-    const handleBrightnessChange = async (value) => {
+    const handleBrightnessChange = (value) => {
         setBrightness(value);
-        await adjustImage();
     };
 
-    const handleContrastChange = async (value) => {
+    const handleContrastChange = (value) => {
         setContrast(value);
+    };
+
+    const applyAdjustments = async () => {
         await adjustImage();
     };
 
@@ -78,8 +80,8 @@ function ImageAdjustment() {
             }
 
             const formData = new FormData();
-            formData.append('brightness', brightness.toString());
             formData.append('contrast', contrast.toString());
+            formData.append('brightness', brightness.toString());
             formData.append('image', {
                 uri: selectedImage,
                 type: 'image/jpeg',
@@ -119,8 +121,7 @@ function ImageAdjustment() {
             }
 
             const base64Image = processedImage.uri.replace(
-                'data:image/jpeg;base64,',
-                ''
+                'data:image/jpeg;base64,'
             );
 
             // Create a local file with a random name
@@ -167,22 +168,25 @@ function ImageAdjustment() {
                 <Image source={{ uri: selectedImage }} style={styles.image} />
             )}
             <View>
-                <Text>Brightness: {brightness}</Text>
+            <Text>Brightness: {contrast}</Text>
                 <Slider
-                    minimumValue={1}
-                    maximumValue={10}
-                    step={1}
-                    value={brightness}
-                    onValueChange={handleBrightnessChange}
-                />
-                <Text>Contrast: {contrast}</Text>
-                <Slider
-                    minimumValue={-5}
-                    maximumValue={5}
+                    minimumValue={-100.0}
+                    maximumValue={100.0}
                     step={1}
                     value={contrast}
                     onValueChange={handleContrastChange}
                 />
+            <Text>Contrast: {brightness}</Text>
+                <Slider
+                    minimumValue={-100}
+                    maximumValue={100}
+                    step={1}
+                    value={brightness}
+                    onValueChange={handleBrightnessChange}
+                />
+                <TouchableOpacity onPress={applyAdjustments} style={styles.button3}>
+                    <Text style={styles.buttonText}>Apply Adjustments</Text>
+                </TouchableOpacity>
             </View>
             {processedImage ? (
                 <Image source={{ uri: processedImage.uri }} style={styles.image} />
