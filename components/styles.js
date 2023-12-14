@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   buttonContainer: {
-    flexDirection: 'row', // Display buttons in a row
+    flexDirection: 'row', 
   },
   image: {
     width: 200,
@@ -128,6 +128,38 @@ const styles = StyleSheet.create({
     backgroundColor: '#ADD8ED',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  bottomNavBarContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    paddingVertical: 10,
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    backdropFilter: 'blur(10px)', 
+  },
+  bottomNavBarButton: {
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  buttonIcon:{
+    fontSize: 25, 
+    color: 'white',
+  },
+  activeButtonIcon:{
+    color: '#EE5D6C'
+  },
+  activeButtonText:{
+    color: '#EE5D6C'
+  },
+  bottomNavBarButtonText: {
+    color: 'white',
+    fontSize: 12,
+    fontWeight: 'bold',
+    marginTop: 5, // Add a margin for separation between icon and text
   },
 });
 

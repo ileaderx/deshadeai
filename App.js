@@ -1,46 +1,23 @@
-import { StatusBar } from 'expo-status-bar';
-import { React, useState, useEffect } from 'react';
-import { View } from 'react-native';
-import ShadowRemovalApp from './components/ShadowRemovalApp';
-import LoadingScreen from './components/LoadingScreen';
-import styles from './components/styles'
+// App.js
+import React, { useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadingProgress, setLoadingProgress] = useState(0);
+import BottomNavBar from './components/BottomNavBar';
+import ShadowRemoval from './components/ShadowRemoval';
+import BackgroundRemoval from './components/BackgroundRemoval';
+import ImageAdjustment from './components/ImageAdjustment';
 
-  useEffect(() => {
-    // Simulate an asynchronous operation (e.g., data loading) using useEffect
-    const simulateLoading = () => {
-      const totalSteps = 100; // Adjust the total number of loading steps as needed
-
-      const loadingInterval = setInterval(() => {
-        setLoadingProgress((prevProgress) => {
-          if (prevProgress < totalSteps) {
-            return prevProgress + 2;
-          } else {
-            clearInterval(loadingInterval);
-            setIsLoading(false); // Set isLoading to false when loading is complete
-            return prevProgress;
-          }
-        });
-      }, 30); // Adjust the interval and totalSteps for the desired loading duration
-    };
-
-    simulateLoading();
-  }, []);
+const App = () => {
+  const [activeTab, setActiveTab] = useState('shadowRemoval');
 
   return (
-    <View style={styles.appContainer}>
-      {isLoading ? (
-        <LoadingScreen progress={loadingProgress / 100} />
-      ) : (
-    <View style={styles.appContainer}>
-      <StatusBar style="auto" />
-      <ShadowRemovalApp/>
-    </View>
-    )}
-    </View>
+    <SafeAreaView style={{ flex: 1 }}>
+      {activeTab === 'shadowRemoval' && <ShadowRemoval />}
+      {activeTab === 'backgroundRemoval' && <BackgroundRemoval />}
+      {activeTab === 'imageAdjustment' && <ImageAdjustment />}
+      <BottomNavBar activeTab={activeTab} setActiveTab={setActiveTab} />
+    </SafeAreaView>
   );
-}
+};
 
+export default App;
