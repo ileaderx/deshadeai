@@ -1,27 +1,20 @@
+//ImageAdjustment.js
 import React, { useState, useEffect } from 'react';
-import {
-    View,
-    Text,
-    Image,
-    Alert,
-    TouchableOpacity,
-    ActivityIndicator,
-} from 'react-native';
+import { View, Text, Image, Alert, TouchableOpacity, ActivityIndicator, SafeAreaView, ScrollView } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import Slider from '@react-native-community/slider';
 import axios from 'axios';
-import { encode, decode } from 'base64-arraybuffer';
-import * as Permissions from 'expo-permissions';
+import { encode } from 'base64-arraybuffer';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
+
 import styles from './styles';
-import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 function ImageAdjustment() {
     const [selectedImage, setSelectedImage] = useState(null);
     const [processedImage, setProcessedImage] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
-    const [mediaLibraryPermission, setMediaLibraryPermission] = useState(null);
     const [brightness, setBrightness] = useState(0);
     const [contrast, setContrast] = useState(0.0);
 
@@ -48,7 +41,7 @@ function ImageAdjustment() {
 
         if (!result.canceled) {
             setSelectedImage(result.assets[0].uri);
-            setProcessedImage(null); // Clear processed image when a new image is selected
+            setProcessedImage(null); 
         }
     };
 
@@ -115,95 +108,98 @@ function ImageAdjustment() {
 
     const saveToMediaLibrary = async () => {
         try {
-            if (!processedImage) {
-                Alert.alert('Error', 'No processed image to save.');
-                return;
-            }
-
-            const base64Image = processedImage.uri.replace(
-                'data:image/jpeg;base64,'
-            );
-
-            // Create a local file with a random name
-            const localUri = FileSystem.cacheDirectory + 'processedImage.jpg';
-
-            await FileSystem.writeAsStringAsync(localUri, base64Image, {
-                encoding: FileSystem.EncodingType.Base64,
-            });
-
-            const asset = await MediaLibrary.createAssetAsync(localUri);
-
-            // Create or get the "YourAlbumName" album
-            const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
-            if (album === null) {
-                await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
-            } else {
-                await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
-            }
-
-            Alert.alert('Success', 'Image saved to album!');
+          if (!processedImage) {
+            Alert.alert('Error', 'No processed image to save.');
+            return;
+          }
+    
+          const base64Image = processedImage.uri.replace(
+            'data:image/jpeg;base64,',
+            ''
+          );
+    
+          // Create a local file with a random name
+          const localUri = FileSystem.cacheDirectory + 'processedImage.jpg';
+    
+          await FileSystem.writeAsStringAsync(localUri, base64Image, {
+            encoding: FileSystem.EncodingType.Base64,
+          });
+    
+          const asset = await MediaLibrary.createAssetAsync(localUri);
+    
+          const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
+          if (album === null) {
+            await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
+          } else {
+            await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
+          }
+    
+          Alert.alert('Success', 'Image saved to album!');
         } catch (error) {
-            console.error('Error saving image to media library:', error);
-            Alert.alert(
-                'Error',
-                'An error occurred while saving the image to the album.'
-            );
+          console.error('Error saving image to media library:', error);
+          Alert.alert(
+            'Error',
+            'An error occurred while saving the image to the album.'
+          );
         }
-    };
+      };
 
     return (
         <SafeAreaView style={styles.shadowAppContainer}>
-            <Text style={styles.shadowAppHeading}>
-                Adjust the Brightness and Contrast of the Image
-            </Text>
-            <View style={styles.buttonContainer}>
-                <TouchableOpacity onPress={pickImage} style={styles.button1}>
-                    <Text style={styles.buttonText}>Pick an image</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={deleteImage} style={styles.button2}>
-                    <Text style={styles.buttonText}>Delete Image</Text>
-                </TouchableOpacity>
-            </View>
-            {selectedImage && (
-                <Image source={{ uri: selectedImage }} style={styles.image} />
-            )}
-            <View>
-            <Text>Brightness: {contrast}</Text>
-                <Slider
-                    minimumValue={-100.0}
-                    maximumValue={100.0}
-                    step={1}
-                    value={contrast}
-                    onValueChange={handleContrastChange}
-                />
-            <Text>Contrast: {brightness}</Text>
-                <Slider
-                    minimumValue={-100}
-                    maximumValue={100}
-                    step={1}
-                    value={brightness}
-                    onValueChange={handleBrightnessChange}
-                />
-                <TouchableOpacity onPress={applyAdjustments} style={styles.button3}>
-                    <Text style={styles.buttonText}>Apply Adjustments</Text>
-                </TouchableOpacity>
-            </View>
-            {processedImage ? (
-                <Image source={{ uri: processedImage.uri }} style={styles.image} />
-            ) :
-                <Text> </Text>}
-            <TouchableOpacity
-                onPress={saveToMediaLibrary}
-                style={styles.button5}
-                disabled={!processedImage}
-            >
-                <Text style={styles.buttonText}>Save to Album</Text>
-            </TouchableOpacity>
-            {isLoading && (
-                <View style={styles.loadingContainer}>
-                    <ActivityIndicator size="large" color="#FB9062" />
+            <ScrollView style={styles.scrollView}>
+                <Text style={styles.shadowAppHeading}>
+                    Adjust the Brightness and Contrast of the Image
+                </Text>
+                <View style={styles.buttonContainer}>
+                    <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
+                        <Text style={styles.buttonText}>Pick an image</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={deleteImage} style={styles.deleteImageButton}>
+                        <Text style={styles.buttonText}>Delete Image</Text>
+                    </TouchableOpacity>
                 </View>
-            )}
+                {selectedImage && (
+                    <Image source={{ uri: selectedImage }} style={styles.image} />
+                )}
+                <View>
+                    <Text>Brightness: {contrast}</Text>
+                    <Slider
+                        minimumValue={-100.0}
+                        maximumValue={100.0}
+                        step={1}
+                        value={contrast}
+                        onValueChange={handleContrastChange}
+                    />
+                    <Text>Contrast: {brightness}</Text>
+                    <Slider
+                        minimumValue={-100}
+                        maximumValue={100}
+                        step={1}
+                        value={brightness}
+                        onValueChange={handleBrightnessChange}
+                    />
+                    <TouchableOpacity onPress={applyAdjustments} style={styles.applyAdjustmentsButton}>
+                        <Text style={styles.buttonText}>Apply Adjustments</Text>
+                    </TouchableOpacity>
+                </View>
+                {processedImage ? (
+                    <Image source={{ uri: processedImage.uri }} style={styles.image} />
+                ) :
+                    <Text> </Text>}
+                <TouchableOpacity
+                    onPress={saveToMediaLibrary}
+                    style={styles.saveButton}
+                    disabled={!processedImage}
+                >
+                    <Text style={styles.buttonText}>Save to Album</Text>
+                </TouchableOpacity>
+                
+            </ScrollView>
+            {isLoading && (
+                    <View style={styles.loadingContainer}>
+                        <ActivityIndicator size="large" color="#FB9062" />
+                    </View>
+                )}
         </SafeAreaView>
     );
 }

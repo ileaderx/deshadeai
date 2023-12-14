@@ -1,27 +1,19 @@
+//ShadowRemoval.js
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  Image,
-  Alert,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Text, Image, Alert, TouchableOpacity, ActivityIndicator, SafeAreaView, ScrollView } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
-import { encode, decode } from 'base64-arraybuffer';
-import * as Permissions from 'expo-permissions';
+import { encode } from 'base64-arraybuffer';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
+
 import styles from './styles';
-import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 function ShadowRemoval() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [processedImage, setProcessedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [mediaLibraryPermission, setMediaLibraryPermission] = useState(null);
-  const [activeTab, setActiveTab] = useState('shadowRemoval');
 
   useEffect(() => {
     // Check and request permissions on component mount
@@ -46,7 +38,7 @@ function ShadowRemoval() {
 
     if (!result.canceled) {
       setSelectedImage(result.assets[0].uri);
-      setProcessedImage(null); // Clear processed image when a new image is selected
+      setProcessedImage(null);
     }
   };
 
@@ -67,11 +59,11 @@ function ShadowRemoval() {
       const formData = new FormData();
       formData.append('image', {
         uri: selectedImage,
-        type: 'image/jpeg', // Adjust the image type as needed
+        type: 'image/jpeg',
         name: 'image.jpg',
       });
 
-      // Send the image to the Flask server for processing
+      // Send the image to Flask server for processing
       const response = await axios.post(
         'http://192.168.31.86:5000/remove_shadow',
         formData,
@@ -79,7 +71,7 @@ function ShadowRemoval() {
           headers: {
             'Content-Type': 'multipart/form-data',
           },
-          responseType: 'arraybuffer', // Expect binary data
+          responseType: 'arraybuffer',
         }
       );
 
@@ -102,7 +94,6 @@ function ShadowRemoval() {
         Alert.alert('Error', 'No processed image to save.');
         return;
       }
-
       const base64Image = processedImage.uri.replace(
         'data:image/jpeg;base64,',
         ''
@@ -117,7 +108,6 @@ function ShadowRemoval() {
 
       const asset = await MediaLibrary.createAssetAsync(localUri);
 
-      // Create or get the "YourAlbumName" album
       const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
       if (album === null) {
         await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
@@ -137,37 +127,36 @@ function ShadowRemoval() {
 
   return (
     <SafeAreaView style={styles.shadowAppContainer}>
-      <Text style={styles.shadowAppHeading}>
-        Pick an Image that contains a Shadow, or a background to remove it
-      </Text>
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity onPress={pickImage} style={styles.button1}>
-          <Text style={styles.buttonText}>Pick an image</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={deleteImage} style={styles.button2}>
-          <Text style={styles.buttonText}>Delete Image</Text>
-        </TouchableOpacity>
-      </View>
-      {selectedImage && (
+      <ScrollView style={styles.scrollView}>
+        <Text style={styles.shadowAppHeading}>
+          Pick an Image that contains a Shadow, or a background to remove it
+        </Text>
+        <View style={styles.buttonContainer}>
+          <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
+            <Text style={styles.buttonText}>Pick an image</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={deleteImage} style={styles.deleteImageButton}>
+            <Text style={styles.buttonText}>Delete Image</Text>
+          </TouchableOpacity>
+        </View>
+        {selectedImage && (
           <Image source={{ uri: selectedImage }} style={styles.image} />
-      )}
-      
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity onPress={processImage} style={styles.button4}>
-          <Text style={styles.buttonText}>Deshade</Text>
+        )}
+          <TouchableOpacity onPress={processImage} style={styles.deshadeButton}>
+            <Text style={styles.buttonText}>Deshade</Text>
+          </TouchableOpacity>
+        {processedImage ? (
+          <Image source={{ uri: processedImage.uri }} style={styles.image} />
+        ) :
+          <Text></Text>}
+        <TouchableOpacity
+          onPress={saveToMediaLibrary}
+          style={styles.saveButton}
+          disabled={!processedImage}
+        >
+          <Text style={styles.buttonText}>Save to Album</Text>
         </TouchableOpacity>
-      </View>
-      {processedImage ? (
-        <Image source={{ uri: processedImage.uri }} style={styles.image} />
-      ): 
-        <Text></Text>}
-      <TouchableOpacity
-        onPress={saveToMediaLibrary}
-        style={styles.button5}
-        disabled={!processedImage}
-      >
-        <Text style={styles.buttonText}>Save to Album</Text>
-      </TouchableOpacity>
+      </ScrollView>
       {isLoading && (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#FB9062" />

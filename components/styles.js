@@ -1,45 +1,65 @@
-import { StyleSheet } from "react-native";
+//styles.js
+import { StyleSheet, StatusBar } from "react-native";
 
 const styles = StyleSheet.create({
-  //shadpow removal app Screen Styles
   shadowAppContainer: {
     flex: 1,
+    paddingTop: StatusBar.currentHeight,
     width: "100%",
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: "#ADD8ED"
+    backgroundColor: "#ADD8ED",
+    marginVertical: -50,
   },
-  button1: {
+  scrollView: {
+    backgroundColor: '#ADD8ED',
+    marginHorizontal: 20,
+    marginVertical: 100,
+  },
+  pickImageButton: {
     backgroundColor: '#FB9062',
     padding: 12,
     borderRadius: 5,
     margin: 10,
-
+    alignSelf: 'center',
   },
-  button2: {
+  deleteImageButton: {
     backgroundColor: '#FB9062',
     padding: 12,
     borderRadius: 5,
     margin: 10,
-
+    alignSelf: 'center',
   },
-  button3: {
+  applyAdjustmentsButton: {
     backgroundColor: '#EE5D6C',
     padding: 12,
     borderRadius: 5,
     margin: 10,
+    width: 165,
+    alignSelf: 'center',
   },
-  button4: {
+  bgRemovalButton: {
     backgroundColor: '#EE5D6C',
     padding: 12,
     borderRadius: 5,
     margin: 10,
+    width: 110,
+    alignSelf: 'center',
   },
-  button5: {
+  deshadeButton: {
+    backgroundColor: '#EE5D6C',
+    padding: 12,
+    borderRadius: 5,
+    margin: 10,
+    alignSelf: 'center'
+  },
+  saveButton: {
     backgroundColor: '#FB9062',
     padding: 12,
     borderRadius: 5,
     margin: 10,
+    width: 130,
+    alignSelf: 'center',
   },
   buttonText: {
     color: 'white',
@@ -47,7 +67,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   buttonContainer: {
-    flexDirection: 'row', 
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   image: {
     width: 200,
@@ -58,6 +79,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     borderColor: '#FB9062',
     padding: 5,
+    alignSelf: 'center'
   },
   loadingContainer: {
     position: 'absolute',
@@ -73,22 +95,22 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginBottom: 20,
     textAlign: 'center',
-    textShadowColor: '#EE5D6C', // Color of the text stroke
-    textShadowOffset: { width: 1, height: 1 }, // Offset of the stroke
+    textShadowColor: '#EE5D6C', 
+    textShadowOffset: { width: 1, height: 1 }, 
     textShadowRadius: 2,
   },
 
-  //Loading Screen Styles
   loadingScreenContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: "#ADD8ED"
+    backgroundColor: "#ADD8ED",
+    marginVertical: -50
   },
   logo: {
-    width: 100, // Adjust the width and height as needed
+    width: 100,
     height: 100,
-    marginBottom: 20, // Add some margin to separate the logo from the loading bar
+    marginBottom: 20, 
   },
   h1: {
     color: 'white',
@@ -96,8 +118,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     margin: 20,
     textAlign: 'center',
-    textShadowColor: '#FB9062', // Color of the text stroke
-    textShadowOffset: { width: 1, height: 1 }, // Offset of the stroke
+    textShadowColor: '#FB9062', 
+    textShadowOffset: { width: 1, height: 1 }, 
     textShadowRadius: 2,
   },
   h3: {
@@ -107,8 +129,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginBottom: 20,
     textAlign: 'center',
-    textShadowColor: '#FB9062', // Color of the text stroke
-    textShadowOffset: { width: 1, height: 1 }, // Offset of the stroke
+    textShadowColor: '#FB9062',
+    textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 2,
   },
   loadingScreenHeading: {
@@ -118,11 +140,10 @@ const styles = StyleSheet.create({
     marginTop: 10,
     marginBottom: 25,
     textAlign: 'center',
-    textShadowColor: '#FB9062', // Color of the text stroke
-    textShadowOffset: { width: 1, height: 1 }, // Offset of the stroke
+    textShadowColor: '#FB9062',
+    textShadowOffset: { width: 1, height: 1 }, 
     textShadowRadius: 2,
   },
-  //App.js style
   appContainer: {
     flex: 1,
     backgroundColor: '#ADD8ED',
@@ -159,7 +180,7 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 12,
     fontWeight: 'bold',
-    marginTop: 5, // Add a margin for separation between icon and text
+    marginTop: 5,
   },
 });
 

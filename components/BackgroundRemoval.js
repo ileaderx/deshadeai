@@ -1,27 +1,19 @@
+//BackgroundRemoval.js
 import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  Image,
-  Alert,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Text, Image, Alert, TouchableOpacity, ActivityIndicator, SafeAreaView, ScrollView } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import Slider from '@react-native-community/slider';
 import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
-import * as Permissions from 'expo-permissions';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
+
 import styles from './styles';
-import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 function BackgroundRemoval() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [processedImage, setProcessedImage] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [mediaLibraryPermission, setMediaLibraryPermission] = useState(null);
 
   useEffect(() => {
     // Check and request permissions on component mount
@@ -46,7 +38,7 @@ function BackgroundRemoval() {
 
     if (!result.canceled) {
       setSelectedImage(result.assets[0].uri);
-      setProcessedImage(null); // Clear processed image when a new image is selected
+      setProcessedImage(null);
     }
   };
 
@@ -118,7 +110,6 @@ function BackgroundRemoval() {
 
       const asset = await MediaLibrary.createAssetAsync(localUri);
 
-      // Create or get the "YourAlbumName" album
       const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
       if (album === null) {
         await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
@@ -138,36 +129,36 @@ function BackgroundRemoval() {
 
   return (
     <SafeAreaView style={styles.shadowAppContainer}>
+      <ScrollView style={styles.scrollView}>
       <Text style={styles.shadowAppHeading}>
         Pick an Image that contains a Shadow, or a background to remove it
       </Text>
       <View style={styles.buttonContainer}>
-        <TouchableOpacity onPress={pickImage} style={styles.button1}>
+        <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
           <Text style={styles.buttonText}>Pick an image</Text>
         </TouchableOpacity>
-        <TouchableOpacity onPress={deleteImage} style={styles.button2}>
+        <TouchableOpacity onPress={deleteImage} style={styles.deleteImageButton}>
           <Text style={styles.buttonText}>Delete Image</Text>
         </TouchableOpacity>
       </View>
       {selectedImage && (
           <Image source={{ uri: selectedImage }} style={styles.image} />
       )}
-      <View style={styles.buttonContainer}>
-        <TouchableOpacity onPress={processImage} style={styles.button3}>
+        <TouchableOpacity onPress={processImage} style={styles.bgRemovalButton}>
           <Text style={styles.buttonText}>Remove BG</Text>
         </TouchableOpacity>
-      </View>
       {processedImage ? (
         <Image source={{ uri: processedImage.uri }} style={styles.image} />
       ): 
         <Text> </Text>}
       <TouchableOpacity
         onPress={saveToMediaLibrary}
-        style={styles.button5}
+        style={styles.saveButton}
         disabled={!processedImage}
       >
         <Text style={styles.buttonText}>Save to Album</Text>
       </TouchableOpacity>
+      </ScrollView>
       {isLoading && (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#FB9062" />
