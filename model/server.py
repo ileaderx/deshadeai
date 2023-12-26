@@ -11,7 +11,7 @@ import tensorflow as tf
 import io
 import base64
 from io import BytesIO
-from PIL import Image
+from PIL import Image, ImageFilter, ImageEnhance
 
 app = Flask(__name__)
 
@@ -125,7 +125,7 @@ def generate_temp_file_path(filename):
 
 REMOVE_BG_API_KEY = 'SRzTixPNp5KCMTxe834KRR6B'
 
-pix2pix_model = load_model('D:/remove-shadow/deshadeai/model/model_014850.h5')
+pix2pix_model = load_model('D:/remove-shadow/deshadeai/model/model_009344.h5')
 
 
 @app.route('/remove_bg', methods=['POST'])
@@ -213,29 +213,133 @@ def adjust_brightness_contrast(image, brightness, contrast):
     
     return adjusted_image
 
-    """ 
-        if brightness != 0:
-        if brightness > 0:
-            shadow = brightness
-            highlight = 255
-        else:
-            shadow = 0
-            highlight = 255 + brightness
-        alpha = (highlight - shadow)/255
-        beta = shadow
-        
-        adjusted_image = cv2.addWeighted(image, alpha, image, 0, beta)
-    else:
-        adjusted_image = image.copy()
-    
-    if contrast != 0:
-        f = float(131*(contrast + 127))/(127*(131-contrast))
-        alpha = f
-        beta = 127*(1-f)
-        
-        adjusted_image = cv2.addWeighted(adjusted_image, alpha, adjusted_image, 0, beta)
+def apply_sepia(image):
+    width, height = image.size
 
-    """
+    pixels = image.load()
+
+    for i in range(width):
+        for j in range(height):
+            r, g, b = pixels[i, j]
+
+            tr = int(0.393 * r + 0.769 * g + 0.189 * b)
+            tg = int(0.349 * r + 0.686 * g + 0.168 * b)
+            tb = int(0.272 * r + 0.534 * g + 0.131 * b)
+
+            pixels[i, j] = (min(tr, 255), min(tg, 255), min(tb, 255))
+
+    return image
+
+def apply_clarendon_filter(image):
+    contrast = ImageEnhance.Contrast(image)
+    image = contrast.enhance(1.5)
+
+    r, g, b = image.split()
+    image = Image.merge('RGB', (r.point(lambda i: i * 1.5), g, b.point(lambda i: i * 0.7)))
+
+    return image
+
+def apply_valencia_filter(image):
+    # Increase saturation
+    saturation = ImageEnhance.Color(image)
+    image = saturation.enhance(1.5)
+
+    # Add warm tone
+    r, g, b = image.split()
+    image = Image.merge('RGB', (r.point(lambda i: i * 1.2), g, b.point(lambda i: i * 0.8)))
+
+    return image
+
+def apply_xpro_ii_filter(image):
+    # Increase contrast
+    contrast = ImageEnhance.Contrast(image)
+    image = contrast.enhance(1.5)
+
+    # Add a warm tone
+    r, g, b = image.split()
+    image = Image.merge('RGB', (r.point(lambda i: i * 1.2), g.point(lambda i: i * 0.9), b.point(lambda i: i * 0.7)))
+
+    return image
+
+def apply_lark_filter(image):
+    # Increase contrast
+    contrast = ImageEnhance.Contrast(image)
+    image = contrast.enhance(1.3)
+
+    # Add a bluish tone
+    r, g, b = image.split()
+    image = Image.merge('RGB', (r.point(lambda i: i * 1.1), g.point(lambda i: i * 1.1), b.point(lambda i: i * 1.3)))
+
+    return image
+
+def apply_juno_filter(image):
+    # Increase contrast
+    contrast = ImageEnhance.Contrast(image)
+    image = contrast.enhance(1.4)
+
+    # Add a warm and slightly pinkish tone
+    r, g, b = image.split()
+    image = Image.merge('RGB', (r.point(lambda i: i * 1.3), g.point(lambda i: i * 1.1), b.point(lambda i: i * 0.9)))
+
+    return image
+
+def apply_gingham_filter(image):
+    # Decrease contrast
+    contrast = ImageEnhance.Contrast(image)
+    image = contrast.enhance(0.8)
+
+    # Add a bluish-grayish tone
+    r, g, b = image.split()
+    image = Image.merge('RGB', (r.point(lambda i: i * 0.9), g.point(lambda i: i * 1.1), b.point(lambda i: i * 1.3)))
+
+    return image
+
+
+@app.route('/apply_filter', methods=['POST'])
+def apply_filter():
+    try:
+        filter_name = request.form.get('filter')
+        image_data = request.files['image'].read()
+
+        image = Image.open(io.BytesIO(image_data))
+
+        if filter_name == 'grayscale':
+            image = image.convert('L')
+            
+        elif filter_name == 'sepia':
+            image = apply_sepia(image)
+
+        elif filter_name == 'clarendon':
+            image = apply_clarendon_filter(image)
+
+        elif filter_name == 'valencia':
+            image = apply_valencia_filter(image)
+
+        elif filter_name == 'xpro':
+            image = apply_xpro_ii_filter(image)
+
+        elif filter_name == 'lark':
+            image = apply_lark_filter(image)
+
+        elif filter_name == 'juno':
+            image = apply_juno_filter(image)
+
+        elif filter_name == 'gingham':
+            image = apply_gingham_filter(image)
+
+        # Initialize the output_buffer before the try block
+        output_buffer = io.BytesIO()
+
+        # Save the processed image to the output_buffer
+        image.save(output_buffer, format='JPEG')
+        output_buffer.seek(0)
+
+        return send_file(output_buffer, mimetype='image/jpeg', as_attachment=True, download_name='processed_image.jpg')
+    except Exception as e:
+        print(e)
+        return 'Error processing image', 500
+
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)

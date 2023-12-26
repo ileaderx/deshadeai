@@ -1,6 +1,6 @@
 // BottomNavBar.js
-import { React, useState } from 'react';
-import { View, TouchableOpacity, Text, SafeAreaView } from 'react-native';
+import { React } from 'react';
+import { TouchableOpacity, Text, SafeAreaView } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons'; // You can choose any icon library you prefer
 import styles from './styles';
 
@@ -12,7 +12,7 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
         style={[styles.bottomNavBarButton]}
       >
         <Icon
-          name="photo"
+          name="brightness-medium"
           style={[
             styles.buttonIcon,
             activeTab === 'shadowRemoval' && styles.activeButtonIcon,
@@ -24,7 +24,7 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
             activeTab === 'shadowRemoval' && styles.activeButtonText,
           ]}
         >
-          Shadow Removal
+          Deshade
         </Text>
       </TouchableOpacity>
 
@@ -34,7 +34,7 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
           styles.bottomNavBarButton]}
       >
         <Icon
-          name="delete"
+          name="burst-mode"
           style={[
             styles.buttonIcon,
             activeTab === 'backgroundRemoval' && styles.activeButtonIcon,
@@ -46,7 +46,7 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
             activeTab === 'backgroundRemoval' && styles.activeButtonText,
           ]}
         >
-          Background Removal
+          Remove BG
         </Text>
       </TouchableOpacity>
 
@@ -58,7 +58,7 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
         ]}
       >
         <Icon
-          name="adjust"
+          name="auto-fix-high"
           style={[
             styles.buttonIcon,
             activeTab === 'imageAdjustment' && styles.activeButtonIcon,
@@ -70,7 +70,31 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
             activeTab === 'imageAdjustment' && styles.activeButtonText,
           ]}
         >
-          Image Adjustment
+          Adjust
+        </Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={() => setActiveTab('imageFilters')}
+        style={[
+          styles.bottomNavBarButton,
+          activeTab === 'imageFilters' && styles.activeButton,
+        ]}
+      >
+        <Icon
+          name="filter-vintage"
+          style={[
+            styles.buttonIcon,
+            activeTab === 'imageFilters' && styles.activeButtonIcon,
+          ]}
+        />
+        <Text
+          style={[
+            styles.bottomNavBarButtonText,
+            activeTab === 'imageFilters' && styles.activeButtonText,
+          ]}
+        >
+          Filters
         </Text>
       </TouchableOpacity>
     </SafeAreaView>

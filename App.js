@@ -7,6 +7,7 @@ import ShadowRemoval from './components/ShadowRemoval';
 import BackgroundRemoval from './components/BackgroundRemoval';
 import ImageAdjustment from './components/ImageAdjustment';
 import LoadingScreen from './components/LoadingScreen';
+import ImageFilters from './components/ImageFilters'
 
 
 const App = () => {
@@ -44,6 +45,7 @@ const App = () => {
       {activeTab === 'shadowRemoval' && <ShadowRemoval />}
       {activeTab === 'backgroundRemoval' && <BackgroundRemoval />}
       {activeTab === 'imageAdjustment' && <ImageAdjustment />}
+      {activeTab === 'imageFilters' && <ImageFilters />}
       <BottomNavBar activeTab={activeTab} setActiveTab={setActiveTab} />
       </>
       )}

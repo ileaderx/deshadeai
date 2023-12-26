@@ -131,7 +131,7 @@ function BackgroundRemoval() {
     <SafeAreaView style={styles.shadowAppContainer}>
       <ScrollView style={styles.scrollView}>
       <Text style={styles.shadowAppHeading}>
-        Pick an Image that contains a Shadow, or a background to remove it
+        Pick an Image that you want to remove its background
       </Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
