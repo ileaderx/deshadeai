@@ -182,6 +182,30 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginTop: 5,
   },
+  filterButton: {
+    marginRight: 10,
+    padding: 10,
+    backgroundColor: '#EE5D6C',
+    borderRadius: 5,
+  },
+  filterButtonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+    textAlign: 'center'
+  },
+  filterPreviewImage: {
+    width: 50,
+    height: 50,
+    resizeMode: 'cover',
+    marginTop: 5,
+  },
+  loadingContainer: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });
 
 export default styles
