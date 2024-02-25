@@ -17,6 +17,7 @@ import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import FilterItem from './FilterItem'; // Import the new FilterItem component
 import styles from './styles';
@@ -86,7 +87,7 @@ function ImageFilters() {
             setIsLoading(true);
 
             if (!selectedImage) {
-                // Handle the case where no image is selected
+                Alert.alert('Error', 'Please select an image first.');
                 setIsLoading(false);
                 return;
             }
@@ -100,7 +101,7 @@ function ImageFilters() {
             });
 
             const response = await axios.post(
-                'http://192.168.31.86:5000/apply_filter',
+                'http://192.168.1.115:5000/apply_filter',
                 formData,
                 {
                     headers: {
@@ -175,12 +176,24 @@ function ImageFilters() {
                 </Text>
                 <View style={styles.buttonContainer}>
                     <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
+                        <Icon
+                            name="image-album"
+                            style={[
+                                styles.buttonIcon
+                            ]}
+                        />
                         <Text style={styles.buttonText}>Pick an image</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
                         onPress={deleteImage}
                         style={styles.deleteImageButton}
                     >
+                        <Icon
+                            name="trash-can-outline"
+                            style={[
+                                styles.buttonIcon
+                            ]}
+                        />
                         <Text style={styles.buttonText}>Delete Image</Text>
                     </TouchableOpacity>
                 </View>
@@ -205,6 +218,12 @@ function ImageFilters() {
                     style={styles.saveButton}
                     disabled={!processedImage}
                 >
+                    <Icon
+                        name="tray-arrow-down"
+                        style={[
+                            styles.buttonIcon
+                        ]}
+                    />
                     <Text style={styles.buttonText}>Save to Album</Text>
                 </TouchableOpacity>
             </ScrollView>
