@@ -1,7 +1,7 @@
 // BottomNavBar.js
 import { React } from 'react';
 import { TouchableOpacity, Text, SafeAreaView } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialIcons'; // You can choose any icon library you prefer
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons'; // You can choose any icon library you prefer
 import styles from './styles';
 
 const BottomNavBar = ({ activeTab, setActiveTab }) => {
@@ -12,9 +12,9 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
         style={[styles.bottomNavBarButton]}
       >
         <Icon
-          name="brightness-medium"
+          name="brightness-6"
           style={[
-            styles.buttonIcon,
+            styles.bottomButtonIcon,
             activeTab === 'shadowRemoval' && styles.activeButtonIcon,
           ]}
         />
@@ -34,9 +34,9 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
           styles.bottomNavBarButton]}
       >
         <Icon
-          name="burst-mode"
+          name="image-minus"
           style={[
-            styles.buttonIcon,
+            styles.bottomButtonIcon,
             activeTab === 'backgroundRemoval' && styles.activeButtonIcon,
           ]}
         />
@@ -58,9 +58,9 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
         ]}
       >
         <Icon
-          name="auto-fix-high"
+          name="auto-fix"
           style={[
-            styles.buttonIcon,
+            styles.bottomButtonIcon,
             activeTab === 'imageAdjustment' && styles.activeButtonIcon,
           ]}
         />
@@ -82,9 +82,9 @@ const BottomNavBar = ({ activeTab, setActiveTab }) => {
         ]}
       >
         <Icon
-          name="filter-vintage"
+          name="image-filter-vintage"
           style={[
-            styles.buttonIcon,
+            styles.bottomButtonIcon,
             activeTab === 'imageFilters' && styles.activeButtonIcon,
           ]}
         />

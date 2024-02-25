@@ -6,6 +6,7 @@ import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from './styles';
 
@@ -65,7 +66,7 @@ function BackgroundRemoval() {
 
       // Send the image to the Flask server for processing
       const response = await axios.post(
-        'http://192.168.31.86:5000/remove_bg',
+        'http://192.168.1.115:5000/remove_bg',
         formData,
         {
           headers: {
@@ -135,9 +136,21 @@ function BackgroundRemoval() {
       </Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
+        <Icon
+          name="image-album"
+          style={[
+            styles.buttonIcon
+          ]}
+        />
           <Text style={styles.buttonText}>Pick an image</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={deleteImage} style={styles.deleteImageButton}>
+        <Icon
+          name="trash-can-outline"
+          style={[
+            styles.buttonIcon
+          ]}
+        />
           <Text style={styles.buttonText}>Delete Image</Text>
         </TouchableOpacity>
       </View>
@@ -145,6 +158,12 @@ function BackgroundRemoval() {
           <Image source={{ uri: selectedImage }} style={styles.image} />
       )}
         <TouchableOpacity onPress={processImage} style={styles.bgRemovalButton}>
+        <Icon
+          name="image-minus"
+          style={[
+            styles.buttonIcon
+          ]}
+        />
           <Text style={styles.buttonText}>Remove BG</Text>
         </TouchableOpacity>
       {processedImage ? (
@@ -156,6 +175,12 @@ function BackgroundRemoval() {
         style={styles.saveButton}
         disabled={!processedImage}
       >
+        <Icon
+            name="tray-arrow-down"
+            style={[
+              styles.buttonIcon
+            ]}
+          />
         <Text style={styles.buttonText}>Save to Album</Text>
       </TouchableOpacity>
       </ScrollView>

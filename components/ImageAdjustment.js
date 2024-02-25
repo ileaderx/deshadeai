@@ -7,6 +7,8 @@ import axios from 'axios';
 import { encode } from 'base64-arraybuffer';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
+import Icon from 'react-native-vector-icons/Ionicons';
+import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import styles from './styles';
 
@@ -41,7 +43,7 @@ function ImageAdjustment() {
 
         if (!result.canceled) {
             setSelectedImage(result.assets[0].uri);
-            setProcessedImage(null); 
+            setProcessedImage(null);
         }
     };
 
@@ -83,7 +85,7 @@ function ImageAdjustment() {
 
             // Send the image to the Flask server for adjustment
             const response = await axios.post(
-                'http://192.168.31.86:5000/adjust_image',
+                'http://192.168.1.115:5000/adjust_image',
                 formData,
                 {
                     headers: {
@@ -108,41 +110,41 @@ function ImageAdjustment() {
 
     const saveToMediaLibrary = async () => {
         try {
-          if (!processedImage) {
-            Alert.alert('Error', 'No processed image to save.');
-            return;
-          }
-    
-          const base64Image = processedImage.uri.replace(
-            'data:image/jpeg;base64,',
-            ''
-          );
-    
-          // Create a local file with a random name
-          const localUri = FileSystem.cacheDirectory + 'processedImage.jpg';
-    
-          await FileSystem.writeAsStringAsync(localUri, base64Image, {
-            encoding: FileSystem.EncodingType.Base64,
-          });
-    
-          const asset = await MediaLibrary.createAssetAsync(localUri);
-    
-          const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
-          if (album === null) {
-            await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
-          } else {
-            await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
-          }
-    
-          Alert.alert('Success', 'Image saved to album!');
+            if (!processedImage) {
+                Alert.alert('Error', 'No processed image to save.');
+                return;
+            }
+
+            const base64Image = processedImage.uri.replace(
+                'data:image/jpeg;base64,',
+                ''
+            );
+
+            // Create a local file with a random name
+            const localUri = FileSystem.cacheDirectory + 'processedImage.jpg';
+
+            await FileSystem.writeAsStringAsync(localUri, base64Image, {
+                encoding: FileSystem.EncodingType.Base64,
+            });
+
+            const asset = await MediaLibrary.createAssetAsync(localUri);
+
+            const album = await MediaLibrary.getAlbumAsync('YourAlbumName');
+            if (album === null) {
+                await MediaLibrary.createAlbumAsync('YourAlbumName', asset, false);
+            } else {
+                await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
+            }
+
+            Alert.alert('Success', 'Image saved to album!');
         } catch (error) {
-          console.error('Error saving image to media library:', error);
-          Alert.alert(
-            'Error',
-            'An error occurred while saving the image to the album.'
-          );
+            console.error('Error saving image to media library:', error);
+            Alert.alert(
+                'Error',
+                'An error occurred while saving the image to the album.'
+            );
         }
-      };
+    };
 
     return (
         <SafeAreaView style={styles.shadowAppContainer}>
@@ -152,36 +154,73 @@ function ImageAdjustment() {
                 </Text>
                 <View style={styles.buttonContainer}>
                     <TouchableOpacity onPress={pickImage} style={styles.pickImageButton}>
+                        <Icons
+                            name="image-album"
+                            style={[
+                                styles.buttonIcon
+                            ]}
+                        />
                         <Text style={styles.buttonText}>Pick an image</Text>
                     </TouchableOpacity>
                     <TouchableOpacity onPress={deleteImage} style={styles.deleteImageButton}>
+                        <Icons
+                            name="trash-can-outline"
+                            style={[
+                                styles.buttonIcon
+                            ]}
+                        />
                         <Text style={styles.buttonText}>Delete Image</Text>
                     </TouchableOpacity>
                 </View>
                 {selectedImage && (
                     <Image source={{ uri: selectedImage }} style={styles.image} />
                 )}
-                <View>
-                    <Text>Brightness: {contrast}</Text>
+                <View style={styles.sliderContainer}>
+                    <Icon
+                        name="sunny-outline"
+                        style={[
+                            styles.sliderIcon,
+                        ]}>
+                    </Icon>
+                    <Text style={styles.sliderText}>Brightness:</Text>
                     <Slider
+                        style={styles.sliderBar}
                         minimumValue={-100.0}
                         maximumValue={100.0}
                         step={1}
                         value={contrast}
+                        minimumTrackTintColor={'#EE5D6C'}
                         onValueChange={handleContrastChange}
                     />
-                    <Text>Contrast: {brightness}</Text>
+                </View>
+                <View style={styles.sliderContainer}>
+                    <Icon
+                        name="contrast-outline"
+                        style={[
+                            styles.sliderIcon,
+                        ]}>
+                    </Icon>
+                    <Text style={styles.sliderText}>Contrast:</Text>
                     <Slider
+                        style={styles.sliderBar}
                         minimumValue={-100}
                         maximumValue={100}
                         step={1}
                         value={brightness}
+                        minimumTrackTintColor={'#EE5D6C'}
                         onValueChange={handleBrightnessChange}
                     />
-                    <TouchableOpacity onPress={applyAdjustments} style={styles.applyAdjustmentsButton}>
-                        <Text style={styles.buttonText}>Apply Adjustments</Text>
-                    </TouchableOpacity>
+
                 </View>
+                <TouchableOpacity onPress={applyAdjustments} style={styles.applyAdjustmentsButton}>
+                    <Icons
+                        name="auto-fix"
+                        style={[
+                            styles.buttonIcon
+                        ]}
+                    />
+                    <Text style={styles.buttonText}>Apply Adjustments</Text>
+                </TouchableOpacity>
                 {processedImage ? (
                     <Image source={{ uri: processedImage.uri }} style={styles.image} />
                 ) :
@@ -191,15 +230,21 @@ function ImageAdjustment() {
                     style={styles.saveButton}
                     disabled={!processedImage}
                 >
+                    <Icons
+                        name="tray-arrow-down"
+                        style={[
+                            styles.buttonIcon
+                        ]}
+                    />
                     <Text style={styles.buttonText}>Save to Album</Text>
                 </TouchableOpacity>
-                
+
             </ScrollView>
             {isLoading && (
-                    <View style={styles.loadingContainer}>
-                        <ActivityIndicator size="large" color="#FB9062" />
-                    </View>
-                )}
+                <View style={styles.loadingContainer}>
+                    <ActivityIndicator size="large" color="#FB9062" />
+                </View>
+            )}
         </SafeAreaView>
     );
 }

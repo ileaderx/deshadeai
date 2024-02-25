@@ -22,6 +22,8 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     margin: 10,
     alignSelf: 'center',
+    display: 'flex',
+    flexDirection: 'row',
   },
   deleteImageButton: {
     backgroundColor: '#FB9062',
@@ -29,37 +31,47 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     margin: 10,
     alignSelf: 'center',
+    display: 'flex',
+    flexDirection: 'row',
   },
   applyAdjustmentsButton: {
     backgroundColor: '#EE5D6C',
     padding: 12,
     borderRadius: 5,
     margin: 10,
-    width: 165,
+    width: 180,
     alignSelf: 'center',
+    display: 'flex',
+    flexDirection: 'row'
   },
   bgRemovalButton: {
     backgroundColor: '#EE5D6C',
     padding: 12,
     borderRadius: 5,
     margin: 10,
-    width: 110,
+    width: 125,
     alignSelf: 'center',
+    display: 'flex',
+    flexDirection: 'row'
   },
   deshadeButton: {
     backgroundColor: '#EE5D6C',
     padding: 12,
     borderRadius: 5,
     margin: 10,
-    alignSelf: 'center'
+    alignSelf: 'center',
+    display: 'flex',
+    flexDirection: 'row'
   },
   saveButton: {
     backgroundColor: '#FB9062',
     padding: 12,
     borderRadius: 5,
     margin: 10,
-    width: 130,
+    width: 150,
     alignSelf: 'center',
+    display: 'flex',
+    flexDirection: 'row'
   },
   buttonText: {
     color: 'white',
@@ -166,7 +178,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 15,
   },
-  buttonIcon:{
+  bottomButtonIcon:{
     fontSize: 25, 
     color: 'white',
   },
@@ -205,6 +217,34 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  sliderContainer:{
+    flexDirection: 'row',
+    display: 'flex',
+    marginBottom: 10,
+    left: 10,
+  },
+  sliderBar: {
+    display: 'flex',
+    flexDirection: 'row',
+    width: 200,
+    marginLeft: 10,    
+  },
+  sliderText: {
+    fontWeight: 'bold'
+  },
+  sliderIcon: {
+    color: '#FFF',
+    justifyContent: 'center',
+    fontSize: 20,
+    marginRight: 5,
+    top: -4,
+    textAlignVertical: 'center',
+  },
+  buttonIcon:{
+    fontSize: 18, 
+    color: 'white',
+    right: 2,
   },
 });
 
