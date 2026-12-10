@@ -1,0 +1,14 @@
+# Training, evaluation, ONNX export, the paper's figures and the tests (Python 3.10 or newer).
+# The app's server needs much less: see ../server/requirements.txt.
+numpy>=1.26
+pillow>=10.0
+onnxruntime>=1.18
+torch>=2.4
+torchvision>=0.19
+onnx>=1.16
+onnxscript>=0.1
+scikit-image>=0.22
+pysodmetrics>=1.4
+pyarrow>=15
+matplotlib>=3.8
+pytest>=8

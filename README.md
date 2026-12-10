@@ -7,7 +7,7 @@ colour filters. The same Expo app runs **in the browser**, on **Android** and on
 
 The pictures are processed by a small Python server that runs the lightweight DeShade
 networks of the master's thesis *GAN-based image shadow and background removal*
-([research code](https://github.com/ileaderx/background_removal)). It needs no GPU.
+([research code](research/)). It needs no GPU.
 
 | | Thesis pix2pix (old server) | DeShade (this server) |
 |---|---|---|
@@ -16,7 +16,7 @@ networks of the master's thesis *GAN-based image shadow and background removal*
 | Shadow error on ISTD at 640 × 480 (Lab, whole image, lower is better) | 10.44 | 6.63 |
 | Runs with | TensorFlow | NumPy and ONNX Runtime on the CPU |
 
-The figures come from the research repository; the old server's own checkpoints were not
+The figures come from the research code; the old server's own checkpoints were not
 measured. There, pix2pix was trained with the same two-hour CPU budget as the DeShade model
 of the paper, whose error is 6.78. The models of this app were trained further for photos
 taken with a phone (see [Models](#models)). In the tests of this app, a 640 × 480 photo took
@@ -118,7 +118,8 @@ App.js, components/     the Expo app (the same code for the web, Android and iOS
 config.js               the server address used by the app
 server/app.py           the Flask server
 server/filters.py       brightness, contrast and colour filters
-server/deshade/         the inference engine, copied from the research repository
+server/deshade/         the inference engine, copied from research/deshade
+research/               training, evaluation, results and the paper (research/README.md)
 server/weights/         the two ONNX models (12 MB each)
 model/server.py         the original Keras server, kept for reference
 ```
@@ -126,8 +127,8 @@ model/server.py         the original Keras server, kept for reference
 ## Models
 
 The models in `server/weights` were trained in
-[ileaderx/background_removal](https://github.com/ileaderx/background_removal) (`weights/app`
-there, with every result in `results/app`): shadow removal on ISTD and background removal on
+[`research/`](research/) (`research/weights/app`,
+with every result in `research/results/app`): shadow removal on ISTD and background removal on
 DUTS. They are the networks of the thesis paper, trained further for photos taken with a phone:
 
 * both networks were trained to the end of their learning-rate schedules (the paper stops them
