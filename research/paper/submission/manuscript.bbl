@@ -1,0 +1,769 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{47}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Finlayson et~al.}{2006}]{finlayson2006removal}
+\begin{barticle}
+\bauthor{\bsnm{Finlayson}, \binits{G.D.}},
+\bauthor{\bsnm{Hordley}, \binits{S.D.}},
+\bauthor{\bsnm{Lu}, \binits{C.}},
+\bauthor{\bsnm{Drew}, \binits{M.S.}}:
+\batitle{On the removal of shadows from images}.
+\bjtitle{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+\bvolume{28}(\bissue{1}),
+\bfpage{59}--\blpage{68}
+(\byear{2006})
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2013}]{guo2013paired}
+\begin{barticle}
+\bauthor{\bsnm{Guo}, \binits{R.}},
+\bauthor{\bsnm{Dai}, \binits{Q.}},
+\bauthor{\bsnm{Hoiem}, \binits{D.}}:
+\batitle{Paired regions for shadow detection and removal}.
+\bjtitle{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+\bvolume{35}(\bissue{12}),
+\bfpage{2956}--\blpage{2967}
+(\byear{2013})
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Goodfellow et~al.}{2014}]{goodfellow2014gan}
+\begin{bchapter}
+\bauthor{\bsnm{Goodfellow}, \binits{I.}},
+\bauthor{\bsnm{Pouget-Abadie}, \binits{J.}},
+\bauthor{\bsnm{Mirza}, \binits{M.}},
+\bauthor{\bsnm{Xu}, \binits{B.}},
+\bauthor{\bsnm{Warde-Farley}, \binits{D.}},
+\bauthor{\bsnm{Ozair}, \binits{S.}},
+\bauthor{\bsnm{Courville}, \binits{A.}},
+\bauthor{\bsnm{Bengio}, \binits{Y.}}:
+\bctitle{Generative adversarial nets}.
+In: \bbtitle{Advances in Neural Information Processing Systems},
+pp. \bfpage{2672}--\blpage{2680}
+(\byear{2014})
+\end{bchapter}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Isola et~al.}{2017}]{isola2017pix2pix}
+\begin{bchapter}
+\bauthor{\bsnm{Isola}, \binits{P.}},
+\bauthor{\bsnm{Zhu}, \binits{J.-Y.}},
+\bauthor{\bsnm{Zhou}, \binits{T.}},
+\bauthor{\bsnm{Efros}, \binits{A.A.}}:
+\bctitle{Image-to-image translation with conditional adversarial networks}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{1125}--\blpage{1134}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Al~Borom}{2024}]{alborom2024thesis}
+\begin{botherref}
+\oauthor{\bsnm{Al~Borom}, \binits{W.}}:
+{GAN}-based image shadow and background removal technique research and
+  application.
+Master's thesis,
+{College of Computer Science and Technology, Zhejiang Normal University},
+Jinhua, China
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2018}]{wang2018stcgan}
+\begin{bchapter}
+\bauthor{\bsnm{Wang}, \binits{J.}},
+\bauthor{\bsnm{Li}, \binits{X.}},
+\bauthor{\bsnm{Yang}, \binits{J.}}:
+\bctitle{Stacked conditional generative adversarial networks for jointly
+  learning shadow detection and shadow removal}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{1788}--\blpage{1797}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{He and Sun}{2015}]{he2015fast}
+\begin{botherref}
+\oauthor{\bsnm{He}, \binits{K.}},
+\oauthor{\bsnm{Sun}, \binits{J.}}:
+Fast guided filter.
+arXiv preprint arXiv:1505.00996
+(2015)
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2017}]{wang2017duts}
+\begin{bchapter}
+\bauthor{\bsnm{Wang}, \binits{L.}},
+\bauthor{\bsnm{Lu}, \binits{H.}},
+\bauthor{\bsnm{Wang}, \binits{Y.}},
+\bauthor{\bsnm{Feng}, \binits{M.}},
+\bauthor{\bsnm{Wang}, \binits{D.}},
+\bauthor{\bsnm{Yin}, \binits{B.}},
+\bauthor{\bsnm{Ruan}, \binits{X.}}:
+\bctitle{Learning to detect salient objects with image-level supervision}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{136}--\blpage{145}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{{ONNX Runtime developers}}{2021}]{onnxruntime}
+\begin{botherref}
+\oauthor{\bsnm{{ONNX Runtime developers}}}:
+{ONNX Runtime}: Cross-Platform, High Performance {ML} Inferencing and Training
+  Accelerator.
+\url{https://onnxruntime.ai}
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Zhang et~al.}{2015}]{zhang2015shadowremover}
+\begin{barticle}
+\bauthor{\bsnm{Zhang}, \binits{L.}},
+\bauthor{\bsnm{Zhang}, \binits{Q.}},
+\bauthor{\bsnm{Xiao}, \binits{C.}}:
+\batitle{Shadow remover: Image shadow removal based on illumination recovering
+  optimization}.
+\bjtitle{IEEE Transactions on Image Processing}
+\bvolume{24}(\bissue{11}),
+\bfpage{4623}--\blpage{4636}
+(\byear{2015})
+\end{barticle}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Qu et~al.}{2017}]{qu2017deshadownet}
+\begin{bchapter}
+\bauthor{\bsnm{Qu}, \binits{L.}},
+\bauthor{\bsnm{Tian}, \binits{J.}},
+\bauthor{\bsnm{He}, \binits{S.}},
+\bauthor{\bsnm{Tang}, \binits{Y.}},
+\bauthor{\bsnm{Lau}, \binits{R.W.H.}}:
+\bctitle{{DeshadowNet}: A multi-context embedding deep network for shadow
+  removal}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{4067}--\blpage{4075}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Hu et~al.}{2020}]{hu2020dsc}
+\begin{barticle}
+\bauthor{\bsnm{Hu}, \binits{X.}},
+\bauthor{\bsnm{Fu}, \binits{C.-W.}},
+\bauthor{\bsnm{Zhu}, \binits{L.}},
+\bauthor{\bsnm{Qin}, \binits{J.}},
+\bauthor{\bsnm{Heng}, \binits{P.-A.}}:
+\batitle{Direction-aware spatial context features for shadow detection and
+  removal}.
+\bjtitle{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+\bvolume{42}(\bissue{11}),
+\bfpage{2795}--\blpage{2808}
+(\byear{2020})
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Hu et~al.}{2019}]{hu2019maskshadowgan}
+\begin{bchapter}
+\bauthor{\bsnm{Hu}, \binits{X.}},
+\bauthor{\bsnm{Jiang}, \binits{Y.}},
+\bauthor{\bsnm{Fu}, \binits{C.-W.}},
+\bauthor{\bsnm{Heng}, \binits{P.-A.}}:
+\bctitle{{Mask-ShadowGAN}: Learning to remove shadows from unpaired data}.
+In: \bbtitle{Proceedings of the IEEE/CVF International Conference on Computer
+  Vision (ICCV)},
+pp. \bfpage{2472}--\blpage{2481}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Le and Samaras}{2019}]{le2019sid}
+\begin{bchapter}
+\bauthor{\bsnm{Le}, \binits{H.}},
+\bauthor{\bsnm{Samaras}, \binits{D.}}:
+\bctitle{Shadow removal via shadow image decomposition}.
+In: \bbtitle{Proceedings of the IEEE/CVF International Conference on Computer
+  Vision (ICCV)},
+pp. \bfpage{8578}--\blpage{8587}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Cun et~al.}{2020}]{cun2020dhan}
+\begin{bchapter}
+\bauthor{\bsnm{Cun}, \binits{X.}},
+\bauthor{\bsnm{Pun}, \binits{C.-M.}},
+\bauthor{\bsnm{Shi}, \binits{C.}}:
+\bctitle{Towards ghost-free shadow removal via dual hierarchical aggregation
+  network and shadow matting {GAN}}.
+In: \bbtitle{Proceedings of the AAAI Conference on Artificial Intelligence},
+pp. \bfpage{10680}--\blpage{10687}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Fu et~al.}{2021}]{fu2021autoexposure}
+\begin{bchapter}
+\bauthor{\bsnm{Fu}, \binits{L.}},
+\bauthor{\bsnm{Zhou}, \binits{C.}},
+\bauthor{\bsnm{Guo}, \binits{Q.}},
+\bauthor{\bsnm{Juefei-Xu}, \binits{F.}},
+\bauthor{\bsnm{Yu}, \binits{H.}},
+\bauthor{\bsnm{Feng}, \binits{W.}},
+\bauthor{\bsnm{Liu}, \binits{Y.}},
+\bauthor{\bsnm{Wang}, \binits{S.}}:
+\bctitle{Auto-exposure fusion for single-image shadow removal}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)},
+pp. \bfpage{10571}--\blpage{10580}
+(\byear{2021})
+\end{bchapter}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2021}]{chen2021canet}
+\begin{bchapter}
+\bauthor{\bsnm{Chen}, \binits{Z.}},
+\bauthor{\bsnm{Long}, \binits{C.}},
+\bauthor{\bsnm{Zhang}, \binits{L.}},
+\bauthor{\bsnm{Xiao}, \binits{C.}}:
+\bctitle{{CANet}: A context-aware network for shadow removal}.
+In: \bbtitle{Proceedings of the IEEE/CVF International Conference on Computer
+  Vision (ICCV)},
+pp. \bfpage{4743}--\blpage{4752}
+(\byear{2021})
+\end{bchapter}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2023a}]{guo2023shadowformer}
+\begin{bchapter}
+\bauthor{\bsnm{Guo}, \binits{L.}},
+\bauthor{\bsnm{Huang}, \binits{S.}},
+\bauthor{\bsnm{Liu}, \binits{D.}},
+\bauthor{\bsnm{Cheng}, \binits{H.}},
+\bauthor{\bsnm{Wen}, \binits{B.}}:
+\bctitle{{ShadowFormer}: Global context helps shadow removal}.
+In: \bbtitle{Proceedings of the AAAI Conference on Artificial Intelligence}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2023b}]{guo2023shadowdiffusion}
+\begin{bchapter}
+\bauthor{\bsnm{Guo}, \binits{L.}},
+\bauthor{\bsnm{Wang}, \binits{C.}},
+\bauthor{\bsnm{Yang}, \binits{W.}},
+\bauthor{\bsnm{Huang}, \binits{S.}},
+\bauthor{\bsnm{Wang}, \binits{Y.}},
+\bauthor{\bsnm{Pfister}, \binits{H.}},
+\bauthor{\bsnm{Wen}, \binits{B.}}:
+\bctitle{{ShadowDiffusion}: When degradation prior meets diffusion model for
+  shadow removal}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)}
+(\byear{2023})
+\end{bchapter}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Zhu et~al.}{2022}]{zhu2022emdn}
+\begin{bchapter}
+\bauthor{\bsnm{Zhu}, \binits{Y.}},
+\bauthor{\bsnm{Xiao}, \binits{Z.}},
+\bauthor{\bsnm{Fang}, \binits{Y.}},
+\bauthor{\bsnm{Fu}, \binits{X.}},
+\bauthor{\bsnm{Xiong}, \binits{Z.}},
+\bauthor{\bsnm{Zha}, \binits{Z.-J.}}:
+\bctitle{Efficient model-driven network for shadow removal}.
+In: \bbtitle{Proceedings of the AAAI Conference on Artificial Intelligence}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Liu et~al.}{2021}]{liu2021lgshadownet}
+\begin{barticle}
+\bauthor{\bsnm{Liu}, \binits{Z.}},
+\bauthor{\bsnm{Yin}, \binits{H.}},
+\bauthor{\bsnm{Mi}, \binits{Y.}},
+\bauthor{\bsnm{Pu}, \binits{M.}},
+\bauthor{\bsnm{Wang}, \binits{S.}}:
+\batitle{Shadow removal by a lightness-guided network with training on unpaired
+  data}.
+\bjtitle{IEEE Transactions on Image Processing}
+\bvolume{30},
+\bfpage{1853}--\blpage{1865}
+(\byear{2021})
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Yang et~al.}{2022}]{yang2022labnet}
+\begin{botherref}
+\oauthor{\bsnm{Yang}, \binits{H.}},
+\oauthor{\bsnm{Nan}, \binits{G.}},
+\oauthor{\bsnm{Lin}, \binits{M.}},
+\oauthor{\bsnm{Chao}, \binits{F.}},
+\oauthor{\bsnm{Shen}, \binits{Y.}},
+\oauthor{\bsnm{Li}, \binits{K.}},
+\oauthor{\bsnm{Ji}, \binits{R.}}:
+{LAB-Net}: {LAB} color-space oriented lightweight network for shadow removal.
+arXiv preprint arXiv:2208.13039
+(2022)
+\end{botherref}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Qin et~al.}{2019}]{qin2019basnet}
+\begin{bchapter}
+\bauthor{\bsnm{Qin}, \binits{X.}},
+\bauthor{\bsnm{Zhang}, \binits{Z.}},
+\bauthor{\bsnm{Huang}, \binits{C.}},
+\bauthor{\bsnm{Gao}, \binits{C.}},
+\bauthor{\bsnm{Dehghan}, \binits{M.}},
+\bauthor{\bsnm{Jagersand}, \binits{M.}}:
+\bctitle{{BASNet}: Boundary-aware salient object detection}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)},
+pp. \bfpage{7479}--\blpage{7489}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Qin et~al.}{2020}]{qin2020u2net}
+\begin{barticle}
+\bauthor{\bsnm{Qin}, \binits{X.}},
+\bauthor{\bsnm{Zhang}, \binits{Z.}},
+\bauthor{\bsnm{Huang}, \binits{C.}},
+\bauthor{\bsnm{Dehghan}, \binits{M.}},
+\bauthor{\bsnm{Zaiane}, \binits{O.R.}},
+\bauthor{\bsnm{Jagersand}, \binits{M.}}:
+\batitle{{U$^2$-Net}: Going deeper with nested {U}-structure for salient object
+  detection}.
+\bjtitle{Pattern Recognition}
+\bvolume{106},
+\bfpage{107404}
+(\byear{2020})
+\end{barticle}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Xu et~al.}{2017}]{xu2017deepmatting}
+\begin{bchapter}
+\bauthor{\bsnm{Xu}, \binits{N.}},
+\bauthor{\bsnm{Price}, \binits{B.}},
+\bauthor{\bsnm{Cohen}, \binits{S.}},
+\bauthor{\bsnm{Huang}, \binits{T.}}:
+\bctitle{Deep image matting}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{2970}--\blpage{2979}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Ke et~al.}{2022}]{ke2022modnet}
+\begin{bchapter}
+\bauthor{\bsnm{Ke}, \binits{Z.}},
+\bauthor{\bsnm{Sun}, \binits{J.}},
+\bauthor{\bsnm{Li}, \binits{K.}},
+\bauthor{\bsnm{Yan}, \binits{Q.}},
+\bauthor{\bsnm{Lau}, \binits{R.W.H.}}:
+\bctitle{{MODNet}: Real-time trimap-free portrait matting via objective
+  decomposition}.
+In: \bbtitle{Proceedings of the AAAI Conference on Artificial Intelligence},
+vol. \bseriesno{36},
+pp. \bfpage{1140}--\blpage{1147}
+(\byear{2022})
+\end{bchapter}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Porter and Duff}{1984}]{porter1984compositing}
+\begin{bchapter}
+\bauthor{\bsnm{Porter}, \binits{T.}},
+\bauthor{\bsnm{Duff}, \binits{T.}}:
+\bctitle{Compositing digital images}.
+In: \bbtitle{Proceedings of the 11th Annual Conference on Computer Graphics and
+  Interactive Techniques (SIGGRAPH)},
+pp. \bfpage{253}--\blpage{259}
+(\byear{1984})
+\end{bchapter}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Chollet}{2017}]{chollet2017xception}
+\begin{bchapter}
+\bauthor{\bsnm{Chollet}, \binits{F.}}:
+\bctitle{Xception: Deep learning with depthwise separable convolutions}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{1251}--\blpage{1258}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Howard et~al.}{2017}]{howard2017mobilenets}
+\begin{botherref}
+\oauthor{\bsnm{Howard}, \binits{A.G.}},
+\oauthor{\bsnm{Zhu}, \binits{M.}},
+\oauthor{\bsnm{Chen}, \binits{B.}},
+\oauthor{\bsnm{Kalenichenko}, \binits{D.}},
+\oauthor{\bsnm{Wang}, \binits{W.}},
+\oauthor{\bsnm{Weyand}, \binits{T.}},
+\oauthor{\bsnm{Andreetto}, \binits{M.}},
+\oauthor{\bsnm{Adam}, \binits{H.}}:
+{MobileNets}: Efficient convolutional neural networks for mobile vision
+  applications.
+arXiv preprint arXiv:1704.04861
+(2017)
+\end{botherref}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Howard et~al.}{2019}]{howard2019mobilenetv3}
+\begin{bchapter}
+\bauthor{\bsnm{Howard}, \binits{A.}},
+\bauthor{\bsnm{Sandler}, \binits{M.}},
+\bauthor{\bsnm{Chu}, \binits{G.}},
+\bauthor{\bsnm{Chen}, \binits{L.-C.}},
+\bauthor{\bsnm{Chen}, \binits{B.}},
+\bauthor{\bsnm{Tan}, \binits{M.}},
+\bauthor{\bsnm{Wang}, \binits{W.}},
+\bauthor{\bsnm{Zhu}, \binits{Y.}},
+\bauthor{\bsnm{Pang}, \binits{R.}},
+\bauthor{\bsnm{Vasudevan}, \binits{V.}},
+\bauthor{\bsnm{Le}, \binits{Q.V.}},
+\bauthor{\bsnm{Adam}, \binits{H.}}:
+\bctitle{Searching for {MobileNetV3}}.
+In: \bbtitle{Proceedings of the IEEE/CVF International Conference on Computer
+  Vision (ICCV)},
+pp. \bfpage{1314}--\blpage{1324}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2020}]{wang2020eca}
+\begin{bchapter}
+\bauthor{\bsnm{Wang}, \binits{Q.}},
+\bauthor{\bsnm{Wu}, \binits{B.}},
+\bauthor{\bsnm{Zhu}, \binits{P.}},
+\bauthor{\bsnm{Li}, \binits{P.}},
+\bauthor{\bsnm{Zuo}, \binits{W.}},
+\bauthor{\bsnm{Hu}, \binits{Q.}}:
+\bctitle{{ECA-Net}: Efficient channel attention for deep convolutional neural
+  networks}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)},
+pp. \bfpage{11534}--\blpage{11542}
+(\byear{2020})
+\end{bchapter}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{Gharbi et~al.}{2017}]{gharbi2017hdrnet}
+\begin{barticle}
+\bauthor{\bsnm{Gharbi}, \binits{M.}},
+\bauthor{\bsnm{Chen}, \binits{J.}},
+\bauthor{\bsnm{Barron}, \binits{J.T.}},
+\bauthor{\bsnm{Hasinoff}, \binits{S.W.}},
+\bauthor{\bsnm{Durand}, \binits{F.}}:
+\batitle{Deep bilateral learning for real-time image enhancement}.
+\bjtitle{ACM Transactions on Graphics}
+\bvolume{36}(\bissue{4}),
+\bfpage{118}--\blpage{111812}
+(\byear{2017})
+\end{barticle}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Wu et~al.}{2018}]{wu2018dgf}
+\begin{bchapter}
+\bauthor{\bsnm{Wu}, \binits{H.}},
+\bauthor{\bsnm{Zheng}, \binits{S.}},
+\bauthor{\bsnm{Zhang}, \binits{J.}},
+\bauthor{\bsnm{Huang}, \binits{K.}}:
+\bctitle{Fast end-to-end trainable guided filter}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{1838}--\blpage{1847}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{He et~al.}{2013}]{he2013guided}
+\begin{barticle}
+\bauthor{\bsnm{He}, \binits{K.}},
+\bauthor{\bsnm{Sun}, \binits{J.}},
+\bauthor{\bsnm{Tang}, \binits{X.}}:
+\batitle{Guided image filtering}.
+\bjtitle{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+\bvolume{35}(\bissue{6}),
+\bfpage{1397}--\blpage{1409}
+(\byear{2013})
+\end{barticle}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{Deng et~al.}{2009}]{deng2009imagenet}
+\begin{bchapter}
+\bauthor{\bsnm{Deng}, \binits{J.}},
+\bauthor{\bsnm{Dong}, \binits{W.}},
+\bauthor{\bsnm{Socher}, \binits{R.}},
+\bauthor{\bsnm{Li}, \binits{L.-J.}},
+\bauthor{\bsnm{Li}, \binits{K.}},
+\bauthor{\bsnm{Fei-Fei}, \binits{L.}}:
+\bctitle{{ImageNet}: A large-scale hierarchical image database}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{248}--\blpage{255}
+(\byear{2009})
+\end{bchapter}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Miyato et~al.}{2018}]{miyato2018spectral}
+\begin{bchapter}
+\bauthor{\bsnm{Miyato}, \binits{T.}},
+\bauthor{\bsnm{Kataoka}, \binits{T.}},
+\bauthor{\bsnm{Koyama}, \binits{M.}},
+\bauthor{\bsnm{Yoshida}, \binits{Y.}}:
+\bctitle{Spectral normalization for generative adversarial networks}.
+In: \bbtitle{International Conference on Learning Representations (ICLR)}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Mao et~al.}{2017}]{mao2017lsgan}
+\begin{bchapter}
+\bauthor{\bsnm{Mao}, \binits{X.}},
+\bauthor{\bsnm{Li}, \binits{Q.}},
+\bauthor{\bsnm{Xie}, \binits{H.}},
+\bauthor{\bsnm{Lau}, \binits{R.Y.K.}},
+\bauthor{\bsnm{Wang}, \binits{Z.}},
+\bauthor{\bsnm{Smolley}, \binits{S.P.}}:
+\bctitle{Least squares generative adversarial networks}.
+In: \bbtitle{Proceedings of the IEEE International Conference on Computer
+  Vision (ICCV)},
+pp. \bfpage{2794}--\blpage{2802}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Kingma and Ba}{2015}]{kingma2015adam}
+\begin{bchapter}
+\bauthor{\bsnm{Kingma}, \binits{D.P.}},
+\bauthor{\bsnm{Ba}, \binits{J.}}:
+\bctitle{Adam: A method for stochastic optimization}.
+In: \bbtitle{International Conference on Learning Representations (ICLR)}
+(\byear{2015})
+\end{bchapter}
+\endbibitem
+
+%%% 39
+\bibitem[\protect\citeauthoryear{Yaz{\i}c{\i} et~al.}{2019}]{yazici2019ema}
+\begin{bchapter}
+\bauthor{\bsnm{Yaz{\i}c{\i}}, \binits{Y.}},
+\bauthor{\bsnm{Foo}, \binits{C.-S.}},
+\bauthor{\bsnm{Winkler}, \binits{S.}},
+\bauthor{\bsnm{Yap}, \binits{K.-H.}},
+\bauthor{\bsnm{Piliouras}, \binits{G.}},
+\bauthor{\bsnm{Chandrasekhar}, \binits{V.}}:
+\bctitle{The unusual effectiveness of averaging in {GAN} training}.
+In: \bbtitle{International Conference on Learning Representations (ICLR)}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 40
+\bibitem[\protect\citeauthoryear{Wang et~al.}{2004}]{wang2004ssim}
+\begin{barticle}
+\bauthor{\bsnm{Wang}, \binits{Z.}},
+\bauthor{\bsnm{Bovik}, \binits{A.C.}},
+\bauthor{\bsnm{Sheikh}, \binits{H.R.}},
+\bauthor{\bsnm{Simoncelli}, \binits{E.P.}}:
+\batitle{Image quality assessment: From error visibility to structural
+  similarity}.
+\bjtitle{IEEE Transactions on Image Processing}
+\bvolume{13}(\bissue{4}),
+\bfpage{600}--\blpage{612}
+(\byear{2004})
+\end{barticle}
+\endbibitem
+
+%%% 41
+\bibitem[\protect\citeauthoryear{Achanta et~al.}{2009}]{achanta2009frequency}
+\begin{bchapter}
+\bauthor{\bsnm{Achanta}, \binits{R.}},
+\bauthor{\bsnm{Hemami}, \binits{S.}},
+\bauthor{\bsnm{Estrada}, \binits{F.}},
+\bauthor{\bsnm{S{\"u}sstrunk}, \binits{S.}}:
+\bctitle{Frequency-tuned salient region detection}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{1597}--\blpage{1604}
+(\byear{2009})
+\end{bchapter}
+\endbibitem
+
+%%% 42
+\bibitem[\protect\citeauthoryear{Margolin et~al.}{2014}]{margolin2014wfmeasure}
+\begin{bchapter}
+\bauthor{\bsnm{Margolin}, \binits{R.}},
+\bauthor{\bsnm{Zelnik-Manor}, \binits{L.}},
+\bauthor{\bsnm{Tal}, \binits{A.}}:
+\bctitle{How to evaluate foreground maps?}
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{248}--\blpage{255}
+(\byear{2014})
+\end{bchapter}
+\endbibitem
+
+%%% 43
+\bibitem[\protect\citeauthoryear{Fan et~al.}{2017}]{fan2017smeasure}
+\begin{bchapter}
+\bauthor{\bsnm{Fan}, \binits{D.-P.}},
+\bauthor{\bsnm{Cheng}, \binits{M.-M.}},
+\bauthor{\bsnm{Liu}, \binits{Y.}},
+\bauthor{\bsnm{Li}, \binits{T.}},
+\bauthor{\bsnm{Borji}, \binits{A.}}:
+\bctitle{Structure-measure: A new way to evaluate foreground maps}.
+In: \bbtitle{Proceedings of the IEEE International Conference on Computer
+  Vision (ICCV)},
+pp. \bfpage{4548}--\blpage{4557}
+(\byear{2017})
+\end{bchapter}
+\endbibitem
+
+%%% 44
+\bibitem[\protect\citeauthoryear{Fan et~al.}{2018}]{fan2018emeasure}
+\begin{bchapter}
+\bauthor{\bsnm{Fan}, \binits{D.-P.}},
+\bauthor{\bsnm{Gong}, \binits{C.}},
+\bauthor{\bsnm{Cao}, \binits{Y.}},
+\bauthor{\bsnm{Ren}, \binits{B.}},
+\bauthor{\bsnm{Cheng}, \binits{M.-M.}},
+\bauthor{\bsnm{Borji}, \binits{A.}}:
+\bctitle{Enhanced-alignment measure for binary foreground map evaluation}.
+In: \bbtitle{Proceedings of the International Joint Conference on Artificial
+  Intelligence (IJCAI)},
+pp. \bfpage{698}--\blpage{704}
+(\byear{2018})
+\end{bchapter}
+\endbibitem
+
+%%% 45
+\bibitem[\protect\citeauthoryear{Wilcoxon}{1945}]{wilcoxon1945individual}
+\begin{barticle}
+\bauthor{\bsnm{Wilcoxon}, \binits{F.}}:
+\batitle{Individual comparisons by ranking methods}.
+\bjtitle{Biometrics Bulletin}
+\bvolume{1}(\bissue{6}),
+\bfpage{80}--\blpage{83}
+(\byear{1945})
+\end{barticle}
+\endbibitem
+
+%%% 46
+\bibitem[\protect\citeauthoryear{Ding et~al.}{2019}]{ding2019argan}
+\begin{bchapter}
+\bauthor{\bsnm{Ding}, \binits{B.}},
+\bauthor{\bsnm{Long}, \binits{C.}},
+\bauthor{\bsnm{Zhang}, \binits{L.}},
+\bauthor{\bsnm{Xiao}, \binits{C.}}:
+\bctitle{{ARGAN}: Attentive recurrent generative adversarial network for shadow
+  detection and removal}.
+In: \bbtitle{Proceedings of the IEEE/CVF International Conference on Computer
+  Vision (ICCV)}
+(\byear{2019})
+\end{bchapter}
+\endbibitem
+
+%%% 47
+\bibitem[\protect\citeauthoryear{Blau and Michaeli}{2018}]{blau2018perception}
+\begin{bchapter}
+\bauthor{\bsnm{Blau}, \binits{Y.}},
+\bauthor{\bsnm{Michaeli}, \binits{T.}}:
+\bctitle{The perception-distortion tradeoff}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{6228}--\blpage{6237}
+(\byear{2018}).
+\doiurl{10.1109/CVPR.2018.00652}
+\end{bchapter}
+\endbibitem
+
+\end{thebibliography}

@@ -89,8 +89,8 @@
 ## 4. خطوات الإرسال
 1. اقرأ صفحة «Submission guidelines» في موقع المجلة، وعدّل البحث إن خالف شيئاً منها.
 2. اجعل المستودع `ileaderx/deshadeai` عاماً.
-3. شغّل `python scripts/make_submission.py`. يكتب المجلد `paper/submission/`، وفيه ملف LaTeX واحد (`manuscript.tex`) مع الأشكال وملفات القالب والمراجع، كما يطلب قالب Springer، ويتأكد أن المجلد يُبنى وحده دون أخطاء.
-4. أنشئ حساباً في نظام الإرسال المرتبط بصفحة المجلة الرسمية، وارفع كل ملفات `paper/submission/`، ثم رسالة التغطية `paper/cover_letter.pdf`. إذا طلب النظام ملف PDF للبحث فارفع `paper/manuscript.pdf`، وإذا طلب أن تكون المراجع داخل ملف LaTeX نفسه فانسخ محتوى ملف `manuscript.bbl` مكان السطر `\bibliography{references}`.
+3. شغّل `python scripts/make_submission.py`. يكتب المجلد `paper/submission/`، وفيه ملف LaTeX واحد (`manuscript.tex`) مع الأشكال وملفات القالب والمراجع، كما يطلب قالب Springer، ويتأكد أن المجلد يُبنى وحده دون أخطاء. يبقى فيه أيضًا ملف المراجع الجاهز `manuscript.bbl`، احتياطًا إن لم يشغّل نظام الإرسال BibTeX.
+4. اضغط ملفات `paper/submission/` كلها في ملف zip واحد، دون مجلد بداخله، وارفعه من زر «Upload manuscript» في نظام الإرسال (submission.springernature.com)، فيبني النظام منه ملف PDF. لا ترفع الجداول أو مواد إضافية منفصلة، فهي داخل البحث. ثم ارفع رسالة التغطية `paper/cover_letter.pdf` حين يطلبها النظام.
 5. عند وصول ملاحظات المحكّمين: أجب عن كل ملاحظة في ملف مستقل (Response to reviewers)، واذكر مكان كل تعديل في البحث. التجارب كلها قابلة لإعادة التشغيل بالأوامر في `README.md`، فإذا طلب محكّم تجربة إضافية يمكن تنفيذها بسهولة.
 
 ---

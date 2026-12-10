@@ -5,8 +5,10 @@ include other tex files") and for the images "on the same level as your LaTeX do
 subfolders. This script copies paper/manuscript.tex with every \input{generated/...} inlined and
 the figure paths flattened, next to the figures it uses, the class and bibliography style files
 and references.bib. It then compiles the folder from scratch (pdflatex, bibtex, pdflatex x2) and
-stops with an error if LaTeX reports an error or an undefined reference or citation; the build
-products are deleted afterwards, so the folder holds only what is uploaded.
+stops with an error if LaTeX reports an error or an undefined reference or citation. The build
+products are deleted afterwards, except manuscript.bbl (the typeset reference list, for a
+submission system that does not run BibTeX), so the folder holds only what is uploaded: as a
+.zip file on the Springer Nature submission site.
 
     python scripts/make_submission.py
 
@@ -86,7 +88,7 @@ def main():
         sys.exit("make_submission: the single-file version does not build cleanly:\n" + "\n".join(problems))
     pages = re.search(r"Output written on manuscript\.pdf \((\d+) pages", log)
     for name in os.listdir(OUT):
-        if name.startswith("manuscript.") and name != "manuscript.tex":
+        if name.startswith("manuscript.") and name not in ("manuscript.tex", "manuscript.bbl"):
             os.remove(os.path.join(OUT, name))
     files = sorted(os.listdir(OUT))
     print(f"wrote paper/submission/ ({len(files)} files; compiles to {pages.group(1) if pages else '?'} pages):")

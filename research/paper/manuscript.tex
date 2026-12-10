@@ -32,6 +32,10 @@
 
 \raggedbottom
 
+% PDF bookmarks for sections and subsections only. The class bookmarks every heading level, and
+% hyperref warns when a paragraph heading follows a section with no level in between.
+\hypersetup{bookmarksdepth=2}
+
 \begin{document}
 
 \title[Lightweight GAN-based shadow and background removal]{Lightweight GAN-Based Shadow and
