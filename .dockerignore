@@ -1,0 +1,6 @@
+node_modules
+dist
+.expo
+.git
+**/__pycache__
+server/tests

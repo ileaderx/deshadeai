@@ -67,3 +67,6 @@ GAN
 yarn.lock
 package-lock.json
 npm-shrinkwrap.json
+
+# Python test cache
+.pytest_cache/

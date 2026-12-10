@@ -12,7 +12,7 @@ const LoadingScreen = ({ progress }) => {
       <Text style={styles.h1}>DeShade AI</Text>
       <Text style={styles.h3}>Remove Shadows and {'\n'} Backgrounds From Images</Text>
       <Image source={require('../assets/DeshadeAI-logo.png')} style={styles.logo} />
-      <Text style={styles.loadingScreenHeading}>Thing are Loading...</Text>
+      <Text style={styles.loadingScreenHeading}>Things are Loading...</Text>
       <Bar progress={progress} width={200} height={10} color="#FB9062" />
     </SafeAreaView>
   );

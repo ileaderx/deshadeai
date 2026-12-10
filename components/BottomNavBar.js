@@ -1,7 +1,7 @@
 // BottomNavBar.js
-import { React } from 'react';
+import React from 'react';
 import { TouchableOpacity, Text, SafeAreaView } from 'react-native';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons'; // You can choose any icon library you prefer
+import { MaterialCommunityIcons as Icon } from '@expo/vector-icons';
 import styles from './styles';
 
 const BottomNavBar = ({ activeTab, setActiveTab }) => {
