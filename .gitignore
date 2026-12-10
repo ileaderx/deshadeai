@@ -70,3 +70,17 @@ npm-shrinkwrap.json
 
 # Python test cache
 .pytest_cache/
+
+# Research code (research/)
+!research/deshade/models/
+!research/notebooks/*.ipynb
+research/runs/
+research/results/samples/
+research/paper/*.aux
+research/paper/*.bbl
+research/paper/*.blg
+research/paper/*.out
+research/paper/*.synctex.gz
+research/paper/submission/*.aux
+research/paper/submission/*.blg
+research/paper/submission/*.out
