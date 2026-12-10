@@ -39,6 +39,11 @@ HERE = Path(__file__).resolve().parent
 log = logging.getLogger("deshade")
 
 FORMATS = {"png": "image/png", "jpeg": "image/jpeg", "webp": "image/webp"}
+# Average each prediction with the one for the mirrored photo (DESHADE_FLIP) and run background
+# removal at 320x320 (DESHADE_MATTE_SIZE, a multiple of 32): both measured to be more accurate with
+# the models in server/weights (README, "Models").
+FLIP_DEFAULT = True
+MATTE_SIZE_DEFAULT = 320
 BACKGROUNDS = ("transparent", "color", "blur", "black")
 
 
@@ -51,6 +56,11 @@ def _env_int(name: str, default: int) -> int:
     return int(value) if value else default
 
 
+def _env_flag(name: str, default: bool) -> bool:
+    value = (os.environ.get(name) or "").strip().lower()
+    return default if not value else value not in ("0", "false", "no", "off")
+
+
 def create_app(
     engine: DeShade | None = None,
     web_dir: str | os.PathLike | None = None,
@@ -59,14 +69,17 @@ def create_app(
     cors_origins: str | None = None,
 ) -> Flask:
     """Build the application. Settings left as ``None`` come from the environment:
-    DESHADE_WEIGHTS, DESHADE_THREADS, DESHADE_WEB_DIR, DESHADE_MAX_UPLOAD_MB (20),
-    DESHADE_MAX_PIXELS (16000000), DESHADE_CONCURRENCY (1) and DESHADE_CORS_ORIGINS (*)."""
+    DESHADE_WEIGHTS, DESHADE_THREADS, DESHADE_FLIP (FLIP_DEFAULT), DESHADE_MATTE_SIZE
+    (MATTE_SIZE_DEFAULT), DESHADE_WEB_DIR, DESHADE_MAX_UPLOAD_MB (20), DESHADE_MAX_PIXELS
+    (16000000), DESHADE_CONCURRENCY (1) and DESHADE_CORS_ORIGINS (*)."""
     if engine is None:
         weights = Path(os.environ.get("DESHADE_WEIGHTS", HERE / "weights"))
         engine = DeShade(
             str(weights / "shadow_lite_L.onnx"),
             str(weights / "matte_lite_L.onnx"),
             threads=_env_int("DESHADE_THREADS", 0) or None,
+            flip=_env_flag("DESHADE_FLIP", FLIP_DEFAULT),
+            matte_size=_env_int("DESHADE_MATTE_SIZE", MATTE_SIZE_DEFAULT),
         )
     web_dir = Path(web_dir or os.environ.get("DESHADE_WEB_DIR", HERE.parent / "dist"))
     max_upload_mb = max_upload_mb or _env_int("DESHADE_MAX_UPLOAD_MB", 20)

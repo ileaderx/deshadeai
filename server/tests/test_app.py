@@ -69,6 +69,32 @@ def test_health(client):
     assert body["models"]["matte"]["file"] == "matte_lite_L.onnx"
 
 
+@pytest.mark.parametrize("value, expected", [("0", False), ("off", False), ("1", True), ("yes", True)])
+def test_flip_setting(monkeypatch, tmp_path, value, expected):
+    monkeypatch.setenv("DESHADE_FLIP", value)
+    engine = create_app(web_dir=tmp_path).config["DESHADE_ENGINE"]
+    assert engine.info()["flip"] is expected
+
+
+def test_engine_defaults(monkeypatch, tmp_path):
+    import app as app_module
+
+    monkeypatch.delenv("DESHADE_FLIP", raising=False)
+    monkeypatch.delenv("DESHADE_MATTE_SIZE", raising=False)
+    info = create_app(web_dir=tmp_path).config["DESHADE_ENGINE"].info()
+    assert info["flip"] is app_module.FLIP_DEFAULT
+    assert info["matte_size"] == app_module.MATTE_SIZE_DEFAULT
+
+
+def test_matte_size_setting(monkeypatch, tmp_path):
+    monkeypatch.setenv("DESHADE_MATTE_SIZE", "288")
+    application = create_app(web_dir=tmp_path)
+    assert application.config["DESHADE_ENGINE"].info()["matte_size"] == 288
+    application.testing = True
+    resp = post(application.test_client(), "/remove_bg", make_image())
+    assert resp.status_code == 200, resp.data
+
+
 # --------------------------------------------------------------------------- models
 def test_remove_shadow_keeps_the_size(client):
     resp = post(client, "/remove_shadow", make_image())
