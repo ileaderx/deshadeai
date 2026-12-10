@@ -8,6 +8,7 @@ const FilterItem = ({ filter, onPress, previewImage }) => (
   <TouchableOpacity
     onPress={() => onPress(filter.type)}
     style={styles.filterButton}
+    accessibilityLabel={`${filter.type} filter`}
   >
     <Text style={styles.filterButtonText}>{filter.name}</Text>
     <Image
@@ -23,7 +24,9 @@ FilterItem.propTypes = {
     type: PropTypes.string.isRequired,
   }).isRequired,
   onPress: PropTypes.func.isRequired,
-  previewImage: PropTypes.number.isRequired, // Assuming previewImage is a resource identifier
+  // A bundled image: a number on phones, an object or a URL in the browser.
+  previewImage: PropTypes.oneOfType([PropTypes.number, PropTypes.object, PropTypes.string])
+    .isRequired,
 };
 
 export default FilterItem;

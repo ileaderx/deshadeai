@@ -1,5 +1,9 @@
 //styles.js
-import { StyleSheet, StatusBar } from "react-native";
+import { StyleSheet, StatusBar, Platform } from "react-native";
+
+// In the browser the screens are laid out for a wide window; phones keep the original layout.
+const web = Platform.OS === 'web';
+const webButton = web ? { width: 'auto', alignItems: 'center', cursor: 'pointer' } : {};
 
 const styles = StyleSheet.create({
   shadowAppContainer: {
@@ -10,12 +14,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: "#ADD8ED",
     marginVertical: -50,
+    ...(web && { marginVertical: 0, justifyContent: 'flex-start' }),
   },
   scrollView: {
     backgroundColor: '#ADD8ED',
     marginHorizontal: 20,
     marginVertical: 100,
+    ...(web && { width: '100%', marginHorizontal: 0, marginVertical: 0 }),
   },
+  scrollContent: web
+    ? { alignItems: 'center', paddingTop: 32, paddingBottom: 120, paddingHorizontal: 16 }
+    : {},
+  page: web ? { width: '100%', maxWidth: 1080 } : {},
   pickImageButton: {
     backgroundColor: '#FB9062',
     padding: 12,
@@ -24,6 +34,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     display: 'flex',
     flexDirection: 'row',
+    ...webButton,
   },
   deleteImageButton: {
     backgroundColor: '#FB9062',
@@ -33,6 +44,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     display: 'flex',
     flexDirection: 'row',
+    ...webButton,
   },
   applyAdjustmentsButton: {
     backgroundColor: '#EE5D6C',
@@ -42,7 +54,8 @@ const styles = StyleSheet.create({
     width: 180,
     alignSelf: 'center',
     display: 'flex',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    ...webButton,
   },
   bgRemovalButton: {
     backgroundColor: '#EE5D6C',
@@ -52,7 +65,8 @@ const styles = StyleSheet.create({
     width: 125,
     alignSelf: 'center',
     display: 'flex',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    ...webButton,
   },
   deshadeButton: {
     backgroundColor: '#EE5D6C',
@@ -61,7 +75,8 @@ const styles = StyleSheet.create({
     margin: 10,
     alignSelf: 'center',
     display: 'flex',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    ...webButton,
   },
   saveButton: {
     backgroundColor: '#FB9062',
@@ -71,7 +86,8 @@ const styles = StyleSheet.create({
     width: 150,
     alignSelf: 'center',
     display: 'flex',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    ...webButton,
   },
   buttonText: {
     color: 'white',
@@ -82,16 +98,70 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
   },
-  image: {
-    width: 200,
-    height: 200,
-    resizeMode: 'cover',
-    margin: 25,
-    borderWidth: 3,
-    borderRadius: 10,
+  image: web
+    ? {
+        width: '100%',
+        maxWidth: 560,
+        borderWidth: 3,
+        borderRadius: 10,
+        borderColor: '#FB9062',
+        backgroundColor: '#FFFFFF',
+        alignSelf: 'center',
+      }
+    : {
+        width: 200,
+        height: 200,
+        resizeMode: 'cover',
+        margin: 25,
+        borderWidth: 3,
+        borderRadius: 10,
+        borderColor: '#FB9062',
+        padding: 5,
+        alignSelf: 'center'
+      },
+  previewRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    width: '100%',
+    marginVertical: 8,
+  },
+  previewColumn: {
+    flex: 1,
+    minWidth: 0,
+    marginHorizontal: 8,
+  },
+  previewCard: {
+    width: '100%',
+    alignItems: 'center',
+    marginVertical: 12,
+  },
+  previewLabel: {
+    color: '#1F4E66',
+    fontSize: 16,
+    fontWeight: 'bold',
+    lineHeight: 22,
+    marginBottom: 6,
+  },
+  previewPlaceholder: {
+    width: '100%',
+    minHeight: 240,
+    marginTop: 40,
+    marginBottom: 12,
+    borderWidth: 2,
+    borderStyle: 'dashed',
     borderColor: '#FB9062',
-    padding: 5,
-    alignSelf: 'center'
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  resultInfo: {
+    color: '#1F4E66',
+    fontSize: 14,
+    textAlign: 'center',
+    marginTop: 4,
+  },
+  disabledButton: {
+    opacity: 0.5,
   },
   loadingContainer: {
     position: 'absolute',
@@ -117,7 +187,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: "#ADD8ED",
-    marginVertical: -50
+    marginVertical: -50,
+    ...(web && { marginVertical: 0 }),
   },
   logo: {
     width: 100,
@@ -173,6 +244,20 @@ const styles = StyleSheet.create({
     right: 0,
     backgroundColor: 'rgba(255, 255, 255, 0.15)',
     backdropFilter: 'blur(10px)', 
+    // In the browser the page scrolls under the bar: a solid background keeps its labels readable.
+    ...(web && {
+      position: 'fixed',
+      maxWidth: 640,
+      marginHorizontal: 'auto',
+      zIndex: 10,
+      backgroundColor: 'rgba(173, 216, 237, 0.96)',
+      borderTopLeftRadius: 16,
+      borderTopRightRadius: 16,
+      shadowColor: '#1F4E66',
+      shadowOffset: { width: 0, height: -2 },
+      shadowOpacity: 0.15,
+      shadowRadius: 12,
+    }),
   },
   bottomNavBarButton: {
     alignItems: 'center',
@@ -206,6 +291,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'center'
   },
+  filterList: web ? { alignSelf: 'center', maxWidth: '100%', flexGrow: 0, marginVertical: 12 } : {},
+  filterListContent: web ? { paddingHorizontal: 4 } : {},
   filterPreviewImage: {
     width: 50,
     height: 50,
@@ -223,12 +310,20 @@ const styles = StyleSheet.create({
     display: 'flex',
     marginBottom: 10,
     left: 10,
+    ...(web && { left: 0, alignSelf: 'center', alignItems: 'center' }),
   },
   sliderBar: {
     display: 'flex',
     flexDirection: 'row',
     width: 200,
     marginLeft: 10,    
+    ...(web && { width: 260, height: 40 }),
+  },
+  sliderValue: {
+    width: 40,
+    marginLeft: 8,
+    textAlign: 'right',
+    fontWeight: 'bold',
   },
   sliderText: {
     fontWeight: 'bold'
@@ -240,11 +335,13 @@ const styles = StyleSheet.create({
     marginRight: 5,
     top: -4,
     textAlignVertical: 'center',
+    ...(web && { top: 0 }),
   },
   buttonIcon:{
     fontSize: 18, 
     color: 'white',
     right: 2,
+    ...(web && { right: 0, marginRight: 6 }),
   },
 });
 

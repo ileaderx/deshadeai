@@ -42,7 +42,12 @@
       }
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "DeShade AI",
+      "shortName": "DeShade",
+      "themeColor": "#EE5D6C",
+      "backgroundColor": "#ADD8ED"
     }
   }
 }

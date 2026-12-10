@@ -1,0 +1,6 @@
+# DeShade AI server (Python 3.9 or newer). No GPU and no deep-learning framework needed.
+flask>=3.0
+waitress>=3.0
+numpy>=1.23
+pillow>=10.0
+onnxruntime>=1.16
